@@ -1,0 +1,9 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://presencebloom.com
+
+# Sitemaps
+Sitemap: https://presencebloom.com/sitemap.xml
