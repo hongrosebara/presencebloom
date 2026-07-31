@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-html-link-for-pages */
 import Head from "next/head";
-import { useState } from "react";
+import SiteHeader from "../components/SiteHeader";
 import {
   FiArrowRight,
   FiBarChart2,
@@ -46,8 +46,6 @@ const timeline = [
 const tools = ["Figma", "Webflow", "WordPress", "Meta Ads", "GA4", "Hotjar"];
 
 export default function About() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const closeMenu = () => setMenuOpen(false);
   const canonical = `${SITE_SEO.siteUrl}/about`;
   const schema = {
     "@context": "https://schema.org",
@@ -98,37 +96,23 @@ export default function About() {
         <meta name="twitter:card" content="summary_large_image" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
       </Head>
-
-      <header className="header container">
-        <a className="brand" href="/"><FiFeather /><span>Presence<br />Bloom</span></a>
-        <nav className={`nav-menu${menuOpen ? " is-open" : ""}`} aria-label="Main navigation">
-          <a href="/services" onClick={closeMenu}>Services</a>
-          <a href="/case-study" onClick={closeMenu}>Case Studies</a>
-          <a href="/blog" onClick={closeMenu}>Insights</a>
-          <a href="/#tools" onClick={closeMenu}>Resources</a>
-          <a className="active" href="/about" onClick={closeMenu}>About</a>
-        </nav>
-        <a className="button button-pink" href="#contact">Let’s talk <FiArrowRight /></a>
-        <button className="menu-toggle" type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
-          {menuOpen ? <FiX /> : <FiMenu />}
-        </button>
-      </header>
+      <SiteHeader />
 
       <main className="about-page">
         <section className="about-hero">
-          <div className="container about-hero-grid">
+          <div className="layout-container about-hero__grid">
             <div>
-              <p className="eyebrow hero-eyebrow">About Presence Bloom</p>
-              <h1 className="hero-title hero-title--serif">Hi, I’m Rose.<br /><em>Nice to meet you.</em></h1>
-              <p className="hero-lede">I help therapists, coaches, authors, and education brands build digital presences that attract the right people, communicate with clarity, and create lasting impact.</p>
-              <a className="button button-green" href="#contact">Let’s work together <FiArrowRight /></a>
+              <p className="eyebrow eyebrow--hero">About Presence Bloom</p>
+              <h1 className="hero-heading hero-heading--serif">Hi, I’m Rose.<br /><em>Nice to meet you.</em></h1>
+              <p className="hero-summary">I help therapists, coaches, authors, and education brands build digital presences that attract the right people, communicate with clarity, and create lasting impact.</p>
+              <a className="button button--green" href="#contact">Let’s work together <FiArrowRight /></a>
             </div>
-            <div className="about-portrait" role="img" aria-label="Rose, founder of Presence Bloom" />
+            <div className="about-hero__portrait" role="img" aria-label="Rose, founder of Presence Bloom" />
           </div>
         </section>
 
-        <section className="about-story container">
-          <div className="about-story-copy">
+        <section className="about-story layout-container">
+          <div className="about-story__content">
             <p className="eyebrow">My story</p>
             <h2>A blend of creativity,<br />strategy, and <em>heart.</em></h2>
             <p>My journey has always been about creating digital experiences that make a real difference.</p>
@@ -136,40 +120,40 @@ export default function About() {
             <p>Presence Bloom was born from my passion for helping purpose-driven experts and educators share their message, grow their impact, and build businesses that support the life they want.</p>
           </div>
           <div>
-            <div className="about-stats">{stats.map(([Icon, value, label]) => <article key={label}><Icon /><strong>{value}</strong><span>{label}</span></article>)}</div>
+            <div className="about-story__stats">{stats.map(([Icon, value, label]) => <article key={label}><Icon /><strong>{value}</strong><span>{label}</span></article>)}</div>
             <blockquote>Good design isn’t just about how it looks.<br />It’s about how it works for the people you serve.</blockquote>
           </div>
         </section>
 
         <section className="about-values">
-          <div className="container">
+          <div className="layout-container">
             <p className="eyebrow">What I believe</p>
-            <div className="about-values-grid">{values.map(([Icon, title, text]) => <article key={title}><Icon /><h3>{title}</h3><p>{text}</p></article>)}</div>
+            <div className="about-values__grid">{values.map(([Icon, title, text]) => <article key={title}><Icon /><h3>{title}</h3><p>{text}</p></article>)}</div>
           </div>
         </section>
 
         <section className="about-background">
-          <div className="container about-background-grid">
+          <div className="layout-container about-background__grid">
             <div>
               <p className="eyebrow">My background</p>
               <h2>A diverse path that<br /><em>shapes</em> how I show up.</h2>
-              <div className="about-timeline">{timeline.map(([years, title, text]) => <article key={title}><span>{years}</span><h3>{title}</h3><p>{text}</p></article>)}</div>
+              <div className="about-background__timeline">{timeline.map(([years, title, text]) => <article key={title}><span>{years}</span><h3>{title}</h3><p>{text}</p></article>)}</div>
             </div>
-            <div className="about-workspace" role="img" aria-label="A Presence Bloom website shown in a warm, plant-filled workspace" />
+            <div className="about-background__image" role="img" aria-label="A Presence Bloom website shown in a warm, plant-filled workspace" />
           </div>
         </section>
 
-        <section className="about-tools container">
+        <section className="about-tools layout-container">
           <div><p className="eyebrow">Tools &amp; approach</p><h2>The right <em>tools.</em><br />A thoughtful approach.</h2><p>I combine modern design tools, data-driven strategies, and a deep understanding of human behaviour to create websites and campaigns that truly connect.</p></div>
-          <div className="about-tools-grid">{tools.map((tool, index) => <article key={tool}><span>{index === 0 ? <FiLayers /> : index === 3 ? <FiBarChart2 /> : index === 4 ? <FiTrendingUp /> : <FiStar />}</span><strong>{tool}</strong></article>)}</div>
+          <div className="about-tools__grid">{tools.map((tool, index) => <article key={tool}><span>{index === 0 ? <FiLayers /> : index === 3 ? <FiBarChart2 /> : index === 4 ? <FiTrendingUp /> : <FiStar />}</span><strong>{tool}</strong></article>)}</div>
         </section>
 
         <section className="about-testimonial" id="contact">
-          <div className="container"><h2>Let’s create a digital presence that reflects your value and grows <em>your impact.</em></h2><blockquote>“Rose and her team completely transformed our online presence. Our enquiries increased by 3x in the first two months.”<cite>— Sarah K., EMDR Therapist</cite></blockquote><div><a className="button button-acid" href="mailto:hello@presencebloom.com">Book a free discovery call <FiArrowRight /></a><small>No pressure. Just possibilities.</small></div></div>
+          <div className="layout-container"><h2>Let’s create a digital presence that reflects your value and grows <em>your impact.</em></h2><blockquote>“Rose and her team completely transformed our online presence. Our enquiries increased by 3x in the first two months.”<cite>— Sarah K., EMDR Therapist</cite></blockquote><div><a className="button button--acid" href="mailto:hello@presencebloom.com">Book a free discovery call <FiArrowRight /></a><small>No pressure. Just possibilities.</small></div></div>
         </section>
       </main>
 
-      <footer><div className="container footer-grid"><div className="footer-about"><a className="brand" href="/"><FiFeather /><span>Presence<br />Bloom</span></a><p>Websites, landing pages, and Meta ads for experts who change lives.</p><div><FiInstagram /><FiLinkedin /><FiMail /></div></div><div><b>Services</b><a href="/services#websites">Websites</a><a href="/services#landing-pages">Landing Pages</a><a href="/services#meta-ads">Meta Ads</a></div><div><b>Company</b><a href="/about">About</a><a href="/case-study">Case Studies</a><a href="/blog">Blog</a></div><div><b>Resources</b><a href="/blog">Guides</a><a href="/#tools">Templates</a><a href="/#tools">Tools</a></div><div className="footer-signup"><b>Stay connected</b><p>Get insights and strategies delivered to your inbox.</p><div><input type="email" placeholder="Your email address" aria-label="Your email address" /><button aria-label="Subscribe"><FiArrowRight /></button></div></div><div className="legal">© 2026 Presence Bloom<br />All rights reserved.</div></div></footer>
+      <footer><div className="layout-container site-footer__grid"><div className="site-footer__about"><a className="site-brand" href="/"><FiFeather /><span>Presence<br />Bloom</span></a><p>Websites, landing pages, and Meta ads for experts who change lives.</p><div><FiInstagram /><FiLinkedin /><FiMail /></div></div><div><b>Services</b><a href="/services#websites">Websites</a><a href="/services#landing-pages">Landing Pages</a><a href="/services#meta-ads">Meta Ads</a></div><div><b>Company</b><a href="/about">About</a><a href="/case-study">Case Studies</a><a href="/blog">Blog</a></div><div><b>Resources</b><a href="/blog">Guides</a><a href="/#tools">Templates</a><a href="/#tools">Tools</a></div><div className="site-footer__signup"><b>Stay connected</b><p>Get insights and strategies delivered to your inbox.</p><div><input type="email" placeholder="Your email address" aria-label="Your email address" /><button aria-label="Subscribe"><FiArrowRight /></button></div></div><div className="site-footer__legal">© 2026 Presence Bloom<br />All rights reserved.</div></div></footer>
     </>
   );
 }

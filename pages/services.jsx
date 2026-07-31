@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-html-link-for-pages */
 import Head from "next/head";
-import { useState } from "react";
+import SiteHeader from "../components/SiteHeader";
 import {
   FiArrowRight,
   FiBarChart2,
@@ -26,6 +26,7 @@ const services = [
     title: "Strategic websites built to earn trust and enquiries.",
     text: "A complete online home for expert-led businesses ready to look established, communicate clearly, and turn more of the right visitors into clients.",
     image: "/presence-bloom-hero-final.png",
+    href: "/services/web-design-coaches-therapists-practioners-educators",
     points: ["Strategy and sitemap", "Conversion-focused copy", "Custom responsive design", "SEO foundations", "Launch support"],
   },
   {
@@ -36,6 +37,7 @@ const services = [
     title: "Focused campaign experiences that move people to act.",
     text: "Purpose-built pages for offers, launches, workshops, lead magnets, and paid campaigns—without the distractions of a full website.",
     image: "/insight-landing-pages.png",
+    href: "/services/landing-pages-sales-pages-webinar-event-summit-conference-pages",
     points: ["Offer and audience strategy", "Landing-page copy", "Campaign page design", "Lead capture and thank-you flow", "Analytics-ready setup"],
   },
   {
@@ -59,8 +61,6 @@ const process = [
 ];
 
 export default function Services() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const closeMenu = () => setMenuOpen(false);
   const canonical = `${SITE_SEO.siteUrl}/services`;
   const schema = {
     "@context": "https://schema.org",
@@ -105,76 +105,62 @@ export default function Services() {
         <meta name="twitter:card" content="summary_large_image" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
       </Head>
-
-      <header className="header container">
-        <a className="brand" href="/"><FiFeather /><span>Presence<br />Bloom</span></a>
-        <nav className={`nav-menu${menuOpen ? " is-open" : ""}`} aria-label="Main navigation">
-          <a className="active" href="/services" onClick={closeMenu}>Services</a>
-          <a href="/case-study" onClick={closeMenu}>Case Studies</a>
-          <a href="/blog" onClick={closeMenu}>Insights</a>
-          <a href="/#tools" onClick={closeMenu}>Resources</a>
-          <a href="/about" onClick={closeMenu}>About</a>
-        </nav>
-        <a className="button button-pink" href="#contact">Let’s talk <FiArrowRight /></a>
-        <button className="menu-toggle" type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
-          {menuOpen ? <FiX /> : <FiMenu />}
-        </button>
-      </header>
+      <SiteHeader />
 
       <main className="services-page">
         <section className="services-hero">
-          <div className="container services-hero-grid">
+          <div className="layout-container services-hero__grid">
             <div>
-              <p className="eyebrow hero-eyebrow">Strategy. Copy. Design. Meta ads.</p>
-              <h1 className="hero-title hero-title--serif">Everything your<br />digital presence<br />needs to <em>grow.</em></h1>
-              <p className="hero-lede">Conversion-focused websites, campaign pages, funnels, and Meta ads—designed as one connected growth system for experts who make a difference.</p>
-              <div className="actions"><a className="button button-dark" href="#contact">Find your best fit <FiArrowRight /></a><a className="text-link" href="#services-list">Explore services <FiArrowRight /></a></div>
+              <p className="eyebrow eyebrow--hero">Strategy. Copy. Design. Meta ads.</p>
+              <h1 className="hero-heading hero-heading--serif">Everything your<br />digital presence<br />needs to <em>grow.</em></h1>
+              <p className="hero-summary">Conversion-focused websites, campaign pages, funnels, and Meta ads—designed as one connected growth system for experts who make a difference.</p>
+              <div className="button-group"><a className="button button--dark" href="#contact">Find your best fit <FiArrowRight /></a><a className="text-link" href="#services-list">Explore services <FiArrowRight /></a></div>
             </div>
-            <div className="services-hero-image" role="img" aria-label="Presence Bloom website and creative workspace" />
+            <div className="services-hero__image" role="img" aria-label="Presence Bloom website and creative workspace" />
           </div>
         </section>
 
         <section className="services-belief">
-          <div className="container"><p className="eyebrow eyebrow-acid">Our approach</p><h2>Your website, campaigns, and ads should never work in isolation.</h2><p>We connect the strategy, message, design, and traffic so every part of your digital presence supports the same goal: helping more of the right people find you, trust you, and take action.</p></div>
+          <div className="layout-container"><p className="eyebrow eyebrow--acid">Our approach</p><h2>Your website, campaigns, and ads should never work in isolation.</h2><p>We connect the strategy, message, design, and traffic so every part of your digital presence supports the same goal: helping more of the right people find you, trust you, and take action.</p></div>
         </section>
 
         <div className="services-list" id="services-list">
-          {services.map(({ id, number, icon: Icon, eyebrow, title, text, image, points }, index) => <section className={`services-detail${index % 2 ? " reverse" : ""}`} id={id} key={id}>
-            <div className="services-detail-image" style={{ backgroundImage: `url("${image}")` }} role="img" aria-label="" />
-            <div className="services-detail-copy">
-              <div className="services-detail-label"><span>{number}</span><Icon /><p className="eyebrow">{eyebrow}</p></div>
+          {services.map(({ id, number, icon: Icon, eyebrow, title, text, image, points, href }, index) => <section className={`service-detail${index % 2 ? " service-detail--reverse" : ""}`} id={id} key={id}>
+            <div className="service-detail__image" style={{ backgroundImage: `url("${image}")` }} role="img" aria-label="" />
+            <div className="service-detail__content">
+              <div className="service-detail__label"><span>{number}</span><Icon /><p className="eyebrow">{eyebrow}</p></div>
               <h2>{title}</h2>
               <p>{text}</p>
               <ul>{points.map((point) => <li key={point}><FiCheck />{point}</li>)}</ul>
-              <a className="text-link" href="#contact">Talk about your project <FiArrowRight /></a>
+              <a className="text-link" href={href || "#contact"}>{href ? "Explore web design" : "Talk about your project"} <FiArrowRight /></a>
             </div>
           </section>)}
         </div>
 
         <section className="services-support">
-          <div className="container">
+          <div className="layout-container">
             <div><FiTrendingUp /><p className="eyebrow">Ongoing growth support</p><h2>Launch is the beginning—not the finish line.</h2></div>
             <p>When the initial project is live, ongoing strategy can help you improve conversion, develop new campaigns, test Meta ads, and make smarter decisions from real data. Support is shaped around your goals rather than a rigid retainer.</p>
-            <a className="button button-acid" href="#contact">Ask about ongoing support <FiArrowRight /></a>
+            <a className="button button--acid" href="#contact">Ask about ongoing support <FiArrowRight /></a>
           </div>
         </section>
 
-        <section className="services-process container">
-          <div className="services-section-heading"><p className="eyebrow">How we work</p><h2>One clear path from idea to growth.</h2><p>A collaborative process with strategy before decoration and decisions grounded in what your audience needs.</p></div>
-          <div className="services-process-grid">{process.map(([title, text], index) => <article key={title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{text}</p></article>)}</div>
+        <section className="services-process layout-container">
+          <div className="section-heading"><p className="eyebrow">How we work</p><h2>One clear path from idea to growth.</h2><p>A collaborative process with strategy before decoration and decisions grounded in what your audience needs.</p></div>
+          <div className="services-process__grid">{process.map(([title, text], index) => <article key={title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{text}</p></article>)}</div>
         </section>
 
         <section className="services-fit">
-          <div className="container">
-            <div className="services-fit-image" role="img" aria-label="A warm, modern workspace with plants and a laptop" />
-            <div><p className="eyebrow">Not sure what you need?</p><h2>Start with the goal—not the deliverable.</h2><p>You do not need to arrive with a perfect brief. Tell us where your business is now, what you are trying to grow, and what feels stuck. We’ll identify the most useful next step together.</p><a className="button button-pink" href="mailto:hello@presencebloom.com">Book a free discovery call <FiArrowRight /></a></div>
+          <div className="layout-container">
+            <div className="services-fit__image" role="img" aria-label="A warm, modern workspace with plants and a laptop" />
+            <div><p className="eyebrow">Not sure what you need?</p><h2>Start with the goal—not the deliverable.</h2><p>You do not need to arrive with a perfect brief. Tell us where your business is now, what you are trying to grow, and what feels stuck. We’ll identify the most useful next step together.</p><a className="button button--pink" href="mailto:hello@presencebloom.com">Book a free discovery call <FiArrowRight /></a></div>
           </div>
         </section>
 
-        <section className="cs-final-cta" id="contact"><div className="container"><h2>Ready to grow<br />your <em>presence?</em></h2><p>Let’s build a digital system that reflects your value and supports your next stage of growth.</p><div><a className="button button-acid" href="mailto:hello@presencebloom.com">Book a free discovery call <FiArrowRight /></a><small>No pressure. Just possibilities.</small></div></div></section>
+        <section className="case-study-cta" id="contact"><div className="layout-container"><h2>Ready to grow<br />your <em>presence?</em></h2><p>Let’s build a digital system that reflects your value and supports your next stage of growth.</p><div><a className="button button--acid" href="mailto:hello@presencebloom.com">Book a free discovery call <FiArrowRight /></a><small>No pressure. Just possibilities.</small></div></div></section>
       </main>
 
-      <footer><div className="container footer-grid"><div className="footer-about"><a className="brand" href="/"><FiFeather /><span>Presence<br />Bloom</span></a><p>Websites, landing pages, and Meta ads for experts who change lives.</p><div><FiInstagram /><FiLinkedin /><FiMail /></div></div><div><b>Services</b><a href="#websites">Websites</a><a href="#landing-pages">Landing Pages</a><a href="#meta-ads">Meta Ads</a><a href="#contact">Strategy &amp; Support</a></div><div><b>Company</b><a href="/#about">About</a><a href="/case-study">Case Studies</a><a href="/blog">Blog</a></div><div><b>Resources</b><a href="/blog">Guides</a><a href="/#tools">Templates</a><a href="/#tools">Tools</a></div><div className="footer-signup"><b>Stay connected</b><p>Get insights and strategies delivered to your inbox.</p><div><input type="email" placeholder="Your email address" aria-label="Your email address" /><button aria-label="Subscribe"><FiArrowRight /></button></div></div><div className="legal">© 2026 Presence Bloom<br />All rights reserved.</div></div></footer>
+      <footer><div className="layout-container site-footer__grid"><div className="site-footer__about"><a className="site-brand" href="/"><FiFeather /><span>Presence<br />Bloom</span></a><p>Websites, landing pages, and Meta ads for experts who change lives.</p><div><FiInstagram /><FiLinkedin /><FiMail /></div></div><div><b>Services</b><a href="#websites">Websites</a><a href="#landing-pages">Landing Pages</a><a href="#meta-ads">Meta Ads</a><a href="#contact">Strategy &amp; Support</a></div><div><b>Company</b><a href="/#about">About</a><a href="/case-study">Case Studies</a><a href="/blog">Blog</a></div><div><b>Resources</b><a href="/blog">Guides</a><a href="/#tools">Templates</a><a href="/#tools">Tools</a></div><div className="site-footer__signup"><b>Stay connected</b><p>Get insights and strategies delivered to your inbox.</p><div><input type="email" placeholder="Your email address" aria-label="Your email address" /><button aria-label="Subscribe"><FiArrowRight /></button></div></div><div className="site-footer__legal">© 2026 Presence Bloom<br />All rights reserved.</div></div></footer>
     </>
   );
 }

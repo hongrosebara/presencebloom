@@ -1,0 +1,72 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: [
+    "./pages/**/*.{js,jsx,ts,tsx,mdx}",
+    "./components/**/*.{js,jsx,ts,tsx,mdx}",
+    "./content/**/*.{md,mdx}",
+  ],
+  corePlugins: {
+    container: false,
+  },
+  theme: {
+    screens: {
+      sm: "38.75rem",
+      md: "56.25rem",
+      lg: "68.75rem",
+      xl: "80rem",
+    },
+    colors: {
+      transparent: "transparent",
+      current: "currentColor",
+      white: "#ffffff",
+      ink: "var(--color-ink)",
+      paper: "var(--color-paper)",
+      cream: "var(--color-cream)",
+      pink: "var(--color-pink)",
+      "pink-dark": "var(--color-pink-dark)",
+      green: "var(--color-green)",
+      "green-dark": "var(--color-green-dark)",
+      acid: "var(--color-acid)",
+      purple: "var(--color-purple)",
+      lilac: "var(--color-lilac)",
+      line: "var(--color-line)",
+      muted: "var(--color-muted)",
+    },
+    fontFamily: {
+      sans: ["DM Sans", "sans-serif"],
+      serif: ["DM Serif Display", "serif"],
+    },
+    fontSize: {
+      micro: ["var(--text-micro)", { lineHeight: "1.4" }],
+      caption: ["var(--text-caption)", { lineHeight: "1.4" }],
+      label: ["var(--text-label)", { lineHeight: "1.3" }],
+      sm: ["var(--text-body-small)", { lineHeight: "1.55" }],
+      base: ["var(--text-body)", { lineHeight: "1.55" }],
+      lg: ["var(--text-body-large)", { lineHeight: "1.55" }],
+      "heading-xs": ["var(--text-heading-xs)", { lineHeight: "1.2" }],
+      "heading-sm": ["var(--text-heading-sm)", { lineHeight: "1.15" }],
+      "heading-md": ["var(--text-heading-md)", { lineHeight: "1.08" }],
+      "heading-lg": ["var(--text-heading-lg)", { lineHeight: "1.04" }],
+      "heading-xl": ["var(--text-heading-xl)", { lineHeight: "1" }],
+      hero: ["var(--hero-title-size)", { lineHeight: "var(--hero-title-leading)" }],
+    },
+    extend: {
+      maxWidth: { site: "var(--container)", copy: "var(--hero-lede-width)" },
+      spacing: {
+        gutter: "var(--gutter)",
+        section: "var(--section-space)",
+        grid: "var(--grid-gap)",
+        header: "var(--header-height)",
+      },
+      borderRadius: { brand: "var(--radius)" },
+      boxShadow: { brand: "var(--shadow)" },
+      transitionDuration: { brand: "180ms" },
+      letterSpacing: {
+        label: ".12em",
+        button: ".08em",
+        brand: ".18em",
+      },
+    },
+  },
+  plugins: [],
+};
