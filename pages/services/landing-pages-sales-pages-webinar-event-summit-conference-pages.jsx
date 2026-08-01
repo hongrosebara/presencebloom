@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-html-link-for-pages */
 import Head from "next/head";
 import SiteHeader from "../../components/SiteHeader";
+import SplitMediaSection from "../../components/SplitMediaSection";
 import {
   FiArrowRight,
   FiCalendar,
@@ -106,10 +107,16 @@ export default function LandingPageService() {
         <div className="landing-page-types__grid">{pageTypes.map(([Icon, title, text]) => <article key={title}><span><Icon /></span><h3>{title}</h3><p>{text}</p></article>)}</div>
       </section>
 
-      <section className="landing-page-strategy layout-container">
-        <div className="landing-page-strategy__image" role="img" aria-label="A conversion page displayed on a laptop in a warm workspace" />
-        <div className="landing-page-strategy__content"><p className="eyebrow">Conversion by design</p><h2>Designed with strategy.<br />Built for results.</h2><p>We combine persuasive messaging, thoughtful design, and proven conversion principles to help more of the right visitors say yes.</p><div className="landing-page-strategy__principles">{principles.map(([Icon, title, text]) => <article key={title}><Icon /><h3>{title}</h3><p>{text}</p></article>)}</div></div>
-      </section>
+      <SplitMediaSection
+        className="landing-page-strategy layout-container"
+        contentClassName="landing-page-strategy__content"
+        mediaClassName="landing-page-strategy__image"
+        columns="1fr 1fr"
+        mediaFirst
+        imageAlt="A conversion page displayed on a laptop in a warm workspace"
+      >
+        <p className="eyebrow">Conversion by design</p><h2>Designed with strategy.<br />Built for results.</h2><p>We combine persuasive messaging, thoughtful design, and proven conversion principles to help more of the right visitors say yes.</p><div className="landing-page-strategy__principles">{principles.map(([Icon, title, text]) => <article key={title}><Icon /><h3>{title}</h3><p>{text}</p></article>)}</div>
+      </SplitMediaSection>
 
       <section className="web-design-process landing-page-process"><div className="layout-container"><div className="section-heading"><p className="eyebrow">Our process</p><h2>One simple path from idea to launch.</h2></div><div className="web-design-process__grid">{process.map(([title, text], index) => <article key={title}><span>{index + 1}</span><h3>{title}</h3><p>{text}</p></article>)}</div></div></section>
 

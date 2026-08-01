@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-html-link-for-pages */
 import Head from "next/head";
 import SiteHeader from "../components/SiteHeader";
+import SplitMediaSection from "../components/SplitMediaSection";
 import {
   FiArrowLeft,
   FiArrowRight,
@@ -83,15 +84,19 @@ export default function CaseStudy() {
           </ul>
         </section>
 
-        <section className="case-study-approach" id="approach">
-          <div className="case-study-approach__content">
+        <SplitMediaSection
+          id="approach"
+          className="case-study-approach"
+          contentClassName="case-study-approach__content"
+          mediaClassName="case-study-approach__image"
+          columns="var(--case-split)"
+          imageAlt="Responsive therapy website shown on desktop and mobile devices"
+        >
             <p className="eyebrow eyebrow--acid">Our approach</p>
             <h2>Strategy. Design. Copy.<br />All working together.</h2>
             <p>We created a cohesive brand and a conversion-focused website designed to attract, connect and convert her ideal clients.</p>
             <ul>{approach.map((item) => <li key={item}><FiCheck />{item}</li>)}</ul>
-          </div>
-          <div className="case-study-approach__image" role="img" aria-label="Responsive therapy website shown on desktop and mobile devices" />
-        </section>
+        </SplitMediaSection>
 
         <section className="case-study-results layout-container">
           <p className="eyebrow">The results</p>

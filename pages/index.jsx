@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-html-link-for-pages */
 import Head from "next/head";
 import SiteHeader from "../components/SiteHeader";
+import SplitMediaSection from "../components/SplitMediaSection";
 import { FiArrowRight, FiBarChart2, FiFeather, FiInstagram, FiLinkedin, FiMail, FiMenu, FiMonitor, FiUsers, FiX } from "react-icons/fi";
 import { getAllPosts } from "../lib/blog";
 
@@ -36,10 +37,18 @@ export default function Home({ insightPosts }) {
           </div></div>
         </section>
 
-        <section className="home-belief" id="about">
-          <div className="home-belief__copy"><p className="eyebrow eyebrow--acid">We believe</p><h2>Your work changes lives. We make sure more people find it.</h2><LinkArrow>Our approach</LinkArrow></div>
-          <div className="home-belief__image" role="img" aria-label="A confident creative professional in a welcoming studio" />
-        </section>
+        <SplitMediaSection
+          id="about"
+          className="home-belief"
+          contentClassName="home-belief__copy"
+          mediaClassName="home-belief__image"
+          columns="43% 57%"
+          contentWidth="var(--home-belief-copy-width)"
+          fullBleed
+          imageAlt="A confident creative professional in a welcoming studio"
+        >
+          <p className="eyebrow eyebrow--acid">We believe</p><h2>Your work changes lives. We make sure more people find it.</h2><LinkArrow>Our approach</LinkArrow>
+        </SplitMediaSection>
 
         <section className="home-services layout-container" id="services">
           <div className="home-services__intro"><p className="eyebrow">What we do</p><h2><span>Strategy.</span><span>Design.</span><span>Copy.</span><span>Meta ads.</span></h2><LinkArrow href="/services">View all services</LinkArrow></div>
@@ -63,7 +72,11 @@ export default function Home({ insightPosts }) {
         </section>
 
         <section className="home-cta" id="contact">
-          <div className="home-cta__flowers">✾ ❀ ✾</div><h2>Ready to grow<br />your <em>presence?</em></h2><div><p>Let’s build a digital presence that reflects your value and grows your impact.</p><a className="button button--dark" href="mailto:hello@presencebloom.com">Book a free consultation <FiArrowRight /></a></div>
+          <div className="home-cta__inner">
+            <div className="home-cta__flowers">✾ ❀ ✾</div>
+            <h2>Ready to grow<br />your <em>presence?</em></h2>
+            <div className="home-cta__action"><p>Let’s build a digital presence that reflects your value and grows your impact.</p><a className="button button--dark" href="mailto:hello@presencebloom.com">Book a free consultation <FiArrowRight /></a></div>
+          </div>
         </section>
       </main>
 

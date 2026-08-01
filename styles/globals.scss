@@ -114,24 +114,45 @@
   --hero-serif-title-leading: 0.98;
   --hero-serif-title-tracking: -0.035em;
 
+  /* Spacing: Tailwind-compatible 8px rhythm */
+  --space-1: .5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 2.5rem;
+  --space-6: 3rem;
+  --space-7: 3.5rem;
+  --space-8: 4rem;
+  --space-9: 4.5rem;
+  --space-10: 5rem;
+  --space-12: 6rem;
+  --space-24: 12rem;
+  --space-stack: var(--space-3);
+  --space-grid: var(--space-4);
+  --space-card: var(--space-4);
+  --space-card-large: var(--space-6);
+  --space-section: var(--space-10);
+  --space-section-compact: var(--space-7);
+
   /* Layout */
-  --container: 90rem;
-  --gutter: 3rem;
-  --section-inline-padding: clamp(1.25rem, 4vw, 4rem);
-  --section-space: 5rem;
-  --grid-gap: 2rem;
+  --container: 1440px;
+  --gutter: var(--space-6);
+  --section-inline-padding: clamp(var(--space-3), 4vw, var(--space-8));
+  --home-belief-copy-width: 38.7rem;
+  --section-space: var(--space-section);
+  --grid-gap: var(--space-grid);
   --header-height: 6.75rem;
   --home-hero-image:url("/insight-landing-pages.png");
   --home-hero-position:center right;
   --home-hero-mobile-position:center;
-  --nav-gap: 2.4rem;
+  --nav-gap: var(--space-5);
   --menu-button-size: 2.75rem;
   --menu-icon-size: 1.5rem;
   --mobile-menu-width: min(86vw, 22rem);
-  --mobile-menu-padding: 6.5rem 2rem 2rem;
-  --mobile-menu-gap: 1.75rem;
+  --mobile-menu-padding: var(--space-12) var(--space-4) var(--space-4);
+  --mobile-menu-gap: var(--space-4);
   --mobile-menu-shadow: -1.25rem 0 3rem rgb(5 20 17 / 18%);
-  --mobile-section-padding: 3.5rem;
+  --mobile-section-padding: var(--space-7);
   --insight-image-height: 11.25rem;
   --insight-image-position: center;
   --insight-image-radius: 0;
@@ -139,7 +160,7 @@
 
   /* Components */
   --button-height: 3rem;
-  --button-pad: 1.35rem;
+  --button-pad: var(--space-3);
   --border-width: 0.0625rem;
   --radius: 0;
   --shadow: 0 1.25rem 2.8125rem rgb(8 14 12 / 0.15);
@@ -197,31 +218,41 @@
 
 /* Cropped floral consultation banner */
 .home-cta{
-  min-height:17.1875rem;
-  grid-template-columns:34% 38% 28%;
-  gap:1rem;
+  min-height:17.5rem;
   background-color:#fbf8f3;
   background-image:url("/presence-bloom-cta-flowers.png");
   background-position:left bottom;
   background-size:auto 100%;
   background-repeat:no-repeat;
-  padding-inline:max(var(--gutter),calc((100vw - var(--container))/2));
+  display:block;
+  padding:0;
+}
+.home-cta__inner{
+  width:min(var(--container),calc(100% - (var(--section-inline-padding) * 2)));
+  min-height:inherit;
+  margin-inline:auto;
+  display:grid;
+  grid-template-columns:34% 38% 28%;
+  align-items:center;
+  gap:var(--space-2);
 }
 .home-cta .home-cta__flowers{
   display:none;
 }
 .home-cta h2{grid-column:2;align-self:center}
-.home-cta>div:last-child{align-self:center}
+.home-cta__action{align-self:center}
 .home-cta .button--dark{background:var(--color-pink);color:#fff}
 @media(max-width:56.25rem){
-  .home-cta{grid-template-columns:38% 62%;background-size:auto 88%;background-position:-3rem bottom}
+  .home-cta{background-size:auto 88%;background-position:-3rem bottom}
+  .home-cta__inner{grid-template-columns:38% 62%;gap:var(--space-2)}
   .home-cta h2{grid-column:2}
-  .home-cta>div:last-child{grid-column:2}
+  .home-cta__action{grid-column:2}
 }
 @media(max-width:38.75rem){
-  .home-cta{grid-template-columns:1fr;padding:12rem var(--gutter) 2.4rem;background-size:auto 12rem;background-position:left top}
+  .home-cta{background-size:auto var(--space-24);background-position:left top}
+  .home-cta__inner{grid-template-columns:1fr;padding-block:var(--space-24) var(--space-5);gap:var(--space-3)}
   .home-cta h2{grid-column:auto}
-  .home-cta>div:last-child{grid-column:auto}
+  .home-cta__action{grid-column:auto}
 }
 
 /* Responsive navigation and spacing system */
@@ -300,15 +331,16 @@
 :root{
   --case-hero-min-height:35.625rem;
   --case-content-width:35rem;
-  --case-copy-padding:4.5rem;
-  --case-card-padding:3.75rem;
-  --case-section-padding:4.5rem;
-  --case-metric-gap:1.75rem;
+  --case-split:41% 59%;
+  --case-copy-padding:var(--space-9);
+  --case-card-padding:var(--space-8);
+  --case-section-padding:var(--space-9);
+  --case-metric-gap:var(--space-4);
   --case-heading:var(--text-page-title-serif);
   --case-section-heading:var(--text-heading-lg);
   --case-body:var(--text-body);
   --case-stat:var(--text-stat);
-  --case-list-gap:1rem;
+  --case-list-gap:var(--space-2);
   --case-testimonial-radius:1.5rem;
   --case-image-position:center;
   --case-process-dot:2.75rem;
@@ -334,20 +366,20 @@
 .case-study-hero__metrics svg{grid-column:1/-1;color:var(--color-pink);font-size:var(--text-icon)}
 .case-study-hero__metrics strong{font:var(--case-stat) var(--font-serif)}
 .case-study-hero__metrics span{grid-column:1/-1;font-size:var(--text-xs)}
-.case-study-challenge{display:grid;grid-template-columns:41% 59%;background:var(--color-cream)}
+.case-study-challenge{display:grid;grid-template-columns:var(--case-split);background:var(--color-cream)}
 .case-study-challenge__content{padding:var(--case-card-padding) max(var(--gutter),calc((100vw - var(--container))/2));padding-right:var(--case-card-padding);background:linear-gradient(135deg,var(--color-pink),var(--color-pink-dark));color:#fff}
 .case-study-challenge h2,.case-study-approach h2,.case-study-results h2,.case-study-process h2{font:var(--case-section-heading)/1.08 var(--font-serif);margin:.5rem 0 1rem}
 .case-study-challenge__content>p:last-child{max-width:30rem}
 .case-study-challenge>ul{list-style:none;margin:0;padding:var(--case-card-padding) max(var(--gutter),calc((100vw - var(--container))/2)) var(--case-card-padding) 4rem;display:flex;flex-direction:column;justify-content:center;gap:var(--case-list-gap)}
 .case-study-challenge>ul li{position:relative;padding-left:2rem}
 .case-study-challenge>ul li:before{content:"×";position:absolute;left:0;top:.05rem;width:1.1rem;height:1.1rem;border:0.0625rem solid var(--color-pink);border-radius:50%;display:grid;place-items:center;color:var(--color-pink);font-size:var(--text-xs);font-weight:800}
-.case-study-approach{min-height:32.5rem;display:grid;grid-template-columns:40% 60%;background:linear-gradient(135deg,var(--color-green-dark),#005e52);color:#fff}
+.case-study-approach{min-height:32.5rem;display:grid;grid-template-columns:var(--case-split);background:linear-gradient(135deg,var(--color-green-dark),#005e52);color:#fff}
 .case-study-approach__content{padding:var(--case-card-padding) 2rem var(--case-card-padding) max(var(--gutter),calc((100vw - var(--container))/2))}
 .case-study-approach__content>p:not(.eyebrow){max-width:31.25rem}
 .case-study-approach ul{list-style:none;padding:0;margin:1.5rem 0 0;display:grid;gap:.75rem}
 .case-study-approach li{display:flex;align-items:center;gap:.75rem}
 .case-study-approach li svg{color:var(--color-acid);flex:none}
-.case-study-approach__image{background:url("/presence-bloom-case-study.png") var(--case-image-position)/contain no-repeat}
+.case-study-approach__image{width:100%;height:100%;background:url("/presence-bloom-case-study.png") var(--case-image-position)/cover no-repeat}
 .case-study-results{padding-block:var(--case-section-padding)}
 .case-study-results>p:not(.eyebrow){margin-top:0}
 .case-study-results__grid{display:grid;grid-template-columns:repeat(4,1fr) 1.3fr;gap:var(--case-metric-gap);align-items:center;margin:2rem 0}
@@ -422,14 +454,14 @@
 :root{
   --blog-hero-height:30rem;
   --blog-hero-title:var(--text-page-title-serif);
-  --blog-content-gap:2rem;
+  --blog-content-gap:var(--space-4);
   --blog-card-radius:.65rem;
   --blog-card-border:0.0625rem solid var(--color-line);
   --blog-image-height:13.75rem;
   --blog-featured-height:20.3125rem;
   --blog-category-height:4.5rem;
   --blog-avatar-size:2.625rem;
-  --blog-newsletter-padding:2.5rem;
+  --blog-newsletter-padding:var(--space-5);
   --blog-guide-width:11.25rem;
 }
 .sr-only{position:absolute;width:0.0625rem;height:0.0625rem;padding:0;margin:-0.0625rem;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -526,19 +558,19 @@
   --article-cover-height:35rem;
   --article-reading-size:var(--text-body-large);
   --article-reading-leading:1.85;
-  --article-layout-gap:4rem;
+  --article-layout-gap:var(--space-8);
   --article-toc-width:15.3125rem;
-  --article-section-space:3.25rem;
-  --article-callout-padding:1.5rem;
-  --article-back-gap:1.25rem;
+  --article-section-space:var(--space-6);
+  --article-callout-padding:var(--space-3);
+  --article-back-gap:var(--space-3);
   --article-back-height:3.4rem;
-  --article-back-padding:1.4rem;
+  --article-back-padding:var(--space-3);
   --article-back-border:0.0625rem solid var(--color-pink);
   --article-back-background:var(--color-pink);
   --article-back-color:#fff;
   --article-back-hover:var(--color-pink-dark);
-  --article-end-padding:2rem;
-  --article-end-gap:1.5rem;
+  --article-end-padding:var(--space-4);
+  --article-end-gap:var(--space-3);
   --article-end-heading:var(--text-heading-md);
 }
 .article-hero{padding:2rem 0 3.5rem;text-align:center;background:linear-gradient(180deg,var(--color-paper),#fbf3ee)}
@@ -605,10 +637,10 @@
   --services-hero-height:38.125rem;
   --services-hero-title:var(--text-page-title);
   --services-detail-min-height:35rem;
-  --services-detail-padding:clamp(2.5rem,5vw,5rem);
+  --services-detail-padding:clamp(var(--space-5),5vw,var(--space-10));
   --services-detail-heading:var(--text-heading-lg);
-  --services-list-gap:.85rem;
-  --services-process-gap:1rem;
+  --services-list-gap:var(--space-2);
+  --services-process-gap:var(--space-2);
   --services-process-number:2.75rem;
   --services-fit-radius:0;
 }
@@ -707,9 +739,9 @@
   --about-timeline-date:var(--text-body-small);
   --about-timeline-title:var(--text-body-large);
   --about-timeline-copy:var(--text-body);
-  --about-grid-gap:3rem;
-  --about-card-gap:1.5rem;
-  --about-quote-padding:2.5rem;
+  --about-grid-gap:var(--space-6);
+  --about-card-gap:var(--space-3);
+  --about-quote-padding:var(--space-5);
   --about-timeline-line:0.125rem;
 }
 .about-hero{background:var(--color-paper)}
@@ -755,6 +787,8 @@
 .about-tools__grid span{width:3rem;height:3rem;border-radius:50%;display:grid;place-items:center;background:var(--color-cream);color:var(--color-pink);font-size:var(--text-icon)}
 .about-tools__grid strong{font-size:var(--about-tool-label);line-height:1.35}
 .about-testimonial{padding-block:2.5rem;background:var(--color-green-dark);color:#fff}
+.about-testimonial{position:relative;isolation:isolate}
+.about-testimonial:before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:var(--color-green-dark)}
 .about-testimonial>.layout-container{display:grid;grid-template-columns:1.25fr 1fr auto;gap:2.5rem;align-items:center}
 .about-testimonial h2{font:var(--text-heading-md)/1.08 var(--font-serif);margin:0}
 .about-testimonial blockquote{margin:0;padding-left:2rem;border-left:0.0625rem solid rgb(255 255 255 / 35%);font-size:var(--text-sm)}
@@ -831,11 +865,11 @@
 
 /* Web design service page */
 :root{
-  --wd-section-space:5rem;
-  --wd-option-padding-block:clamp(3rem,4vw,4rem);
-  --wd-option-padding-inline:clamp(2.25rem,3vw,3.25rem);
+  --wd-section-space:var(--space-10);
+  --wd-option-padding-block:clamp(var(--space-6),4vw,var(--space-8));
+  --wd-option-padding-inline:clamp(var(--space-4),3vw,var(--space-6));
   --wd-card-radius:1rem;
-  --wd-card-gap:1.5rem;
+  --wd-card-gap:var(--space-3);
   --wd-copy-size:var(--text-body);
   --wd-small-copy:var(--text-body-small);
   --wd-card-title:var(--text-heading-md);
@@ -937,7 +971,7 @@
   --lp-copy-size:var(--wd-copy-size);
   --lp-small-copy:var(--wd-small-copy);
   --lp-icon-size:3.5rem;
-  --lp-card-padding:1.5rem;
+  --lp-card-padding:var(--space-3);
 }
 .landing-page-hero{background:linear-gradient(90deg,var(--color-paper) 0 46%,rgba(255,253,249,.12) 70%),url("/presence-bloom-case-study.png") center right/cover no-repeat}
 .landing-page-hero__grid{min-height:38.125rem;display:grid;grid-template-columns:1fr 1fr;align-items:center}
@@ -990,7 +1024,7 @@
 /* Tailwind-backed shared UI system. Page-specific image composition stays in SCSS. */
 .layout-container{
   @apply mx-auto w-full max-w-site px-gutter;
-  max-width:90rem;
+  max-width:1440px;
 }
 .site-header{
   @apply relative z-[3] grid items-center gap-grid;
@@ -1086,7 +1120,7 @@
 }
 
 /* Shared responsive section shell.
-   Every semantic page section is centered and capped at 90rem. */
+   Every semantic page section is centered and capped at 1440px. */
 main section,
 .services-list,
 .services-list > .service-detail{
@@ -1095,13 +1129,44 @@ main section,
   margin-inline:auto;
 }
 
+/* Split image bands are full viewport width. Their copy still follows the
+   centered 1440px content boundary, while both visual halves reach the edges. */
+.split-media{
+  display:grid;
+  grid-template-columns:var(--split-media-columns);
+}
+.split-media__content,
+.split-media__media{
+  min-width:0;
+}
+.split-media__media{
+  width:100%;
+  height:100%;
+  background-position:center;
+  background-size:cover;
+  background-repeat:no-repeat;
+}
+.split-media--full-bleed{
+  max-width:none;
+}
+
+@media(min-width:90rem){
+  .split-media--full-bleed{
+    grid-template-columns:
+      calc((100vw - var(--container))/2 + var(--split-media-content-width))
+      1fr;
+  }
+}
+
 /* Capped sections use local responsive padding. Viewport-based padding would
    continue growing after the section reached its maximum width. */
 .home-belief__copy{
-  padding-left:var(--section-inline-padding);
+  padding-left:max(
+    var(--section-inline-padding),
+    calc((100vw - var(--container))/2 + var(--section-inline-padding))
+  );
 }
-.home-case-study,
-.home-cta{
+.home-case-study{
   padding-inline:var(--section-inline-padding);
 }
 .case-study-challenge__content{
@@ -1116,8 +1181,84 @@ main section,
 
 @media(max-width:56.25rem){
   :root{--section-inline-padding:2rem}
+  .split-media{grid-template-columns:1fr 1fr}
 }
 
 @media(max-width:38.75rem){
-  :root{--section-inline-padding:1.2rem}
+  :root{--section-inline-padding:var(--space-3)}
+  .split-media{grid-template-columns:1fr}
 }
+
+/* Shared layout spacing. Component padding uses semantic tokens rather than
+   one-off values; image dimensions and optical offsets remain component-owned. */
+.home-hero__copy{padding-block:var(--space-6)}
+.home-belief__copy{padding-block:var(--space-8);padding-right:var(--space-8)}
+.home-services{padding-block:var(--space-7)}
+.home-services__intro,
+.home-services__item{padding-inline:var(--space-3)}
+.home-case-study{padding-block:var(--space-7);gap:var(--space-grid)}
+.home-insights{padding-block:var(--space-7)}
+.home-insights__image{padding:var(--space-3)}
+footer{padding-block:var(--space-7)}
+
+@media(max-width:56.25rem){
+  :root{
+    --gutter:var(--space-4);
+    --section-inline-padding:var(--space-4);
+    --section-space:var(--space-8);
+  }
+}
+
+@media(max-width:38.75rem){
+  :root{
+    --gutter:var(--space-3);
+    --section-inline-padding:var(--space-3);
+  }
+  .home-belief__copy{padding:var(--space-7) var(--section-inline-padding)}
+  .home-case-study{padding-block:var(--space-6)}
+}
+
+/* Full-bleed color bands with capped compositions.
+   The section remains the 1440px content boundary; only its color layer spans
+   the viewport. Split-section photography therefore stays inside the cap. */
+.home-case-study,
+.case-study-challenge,
+.case-study-approach,
+.case-study-cta,
+.article-hero,
+.services-belief,
+.services-support,
+.about-values,
+.about-testimonial,
+.web-design-process{
+  position:relative;
+  isolation:isolate;
+}
+
+.home-case-study:before,
+.case-study-challenge:before,
+.case-study-approach:before,
+.case-study-cta:before,
+.article-hero:before,
+.services-belief:before,
+.services-support:before,
+.about-values:before,
+.web-design-process:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:0;
+  bottom:0;
+  left:50%;
+  width:100vw;
+  transform:translateX(-50%);
+}
+
+.home-case-study:before{background:linear-gradient(110deg,var(--color-lilac),#f6eafd)}
+.case-study-challenge:before{background:var(--color-cream)}
+.case-study-approach:before{background:linear-gradient(135deg,var(--color-green-dark),#005e52)}
+.case-study-cta:before{background:linear-gradient(110deg,var(--color-pink),var(--color-pink-dark))}
+.article-hero:before{background:linear-gradient(180deg,var(--color-paper),#fbf3ee)}
+.services-belief:before{background:var(--color-green-dark)}
+.services-support:before{background:linear-gradient(100deg,var(--color-pink),var(--color-pink-dark))}
+.about-values:before,.web-design-process:before{background:var(--color-cream)}

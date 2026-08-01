@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-html-link-for-pages */
 import Head from "next/head";
 import SiteHeader from "../components/SiteHeader";
+import SplitMediaSection from "../components/SplitMediaSection";
 import {
   FiArrowRight,
   FiBarChart2,
@@ -100,15 +101,19 @@ export default function About() {
 
       <main className="about-page">
         <section className="about-hero">
-          <div className="layout-container about-hero__grid">
-            <div>
+          <SplitMediaSection
+            as="div"
+            className="layout-container about-hero__grid"
+            contentClassName="about-hero__content"
+            mediaClassName="about-hero__portrait"
+            columns="1fr 1fr"
+            imageAlt="Rose, founder of Presence Bloom"
+          >
               <p className="eyebrow eyebrow--hero">About Presence Bloom</p>
               <h1 className="hero-heading hero-heading--serif">Hi, I’m Rose.<br /><em>Nice to meet you.</em></h1>
               <p className="hero-summary">I help therapists, coaches, authors, and education brands build digital presences that attract the right people, communicate with clarity, and create lasting impact.</p>
               <a className="button button--green" href="#contact">Let’s work together <FiArrowRight /></a>
-            </div>
-            <div className="about-hero__portrait" role="img" aria-label="Rose, founder of Presence Bloom" />
-          </div>
+          </SplitMediaSection>
         </section>
 
         <section className="about-story layout-container">

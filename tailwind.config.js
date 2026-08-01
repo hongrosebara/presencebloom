@@ -53,8 +53,13 @@ module.exports = {
     extend: {
       maxWidth: { site: "var(--container)", copy: "var(--hero-lede-width)" },
       spacing: {
+        unit: "var(--space-1)",
+        stack: "var(--space-stack)",
+        card: "var(--space-card)",
+        "card-lg": "var(--space-card-large)",
         gutter: "var(--gutter)",
-        section: "var(--section-space)",
+        section: "var(--space-section)",
+        "section-compact": "var(--space-section-compact)",
         grid: "var(--grid-gap)",
         header: "var(--header-height)",
       },
