@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useRouter } from "next/router";
 import Link from "next/link";
-import { FiArrowRight, FiFeather, FiMenu, FiX } from "react-icons/fi";
+import { FiArrowRight, FiMenu, FiX } from "react-icons/fi";
 
 const navigation = [
   { label: "Services", href: "/services", match: "/services" },
@@ -19,8 +19,13 @@ export default function SiteHeader() {
   return (
     <header className="site-header layout-container">
       <Link className="site-brand" href="/" onClick={closeMenu} aria-label="Presence Bloom home">
-        <FiFeather />
-        <span>Presence<br />Bloom</span>
+        <img
+          className="site-brand__logo"
+          src="/presence-bloom-wordmark-black.png"
+          width="1568"
+          height="143"
+          alt="Presence Bloom"
+        />
       </Link>
 
       <nav id="site-navigation" className={`site-header__nav${menuOpen ? " is-open" : ""}`} aria-label="Main navigation">

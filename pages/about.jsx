@@ -1,7 +1,9 @@
 /* eslint-disable @next/next/no-html-link-for-pages */
 import Head from "next/head";
 import SiteHeader from "../components/SiteHeader";
+import { DISCOVERY_CALL_URL } from "../lib/site";
 import SplitMediaSection from "../components/SplitMediaSection";
+import PageHero from "../components/PageHero";
 import {
   FiArrowRight,
   FiBarChart2,
@@ -100,10 +102,10 @@ export default function About() {
       <SiteHeader />
 
       <main className="about-page">
-        <section className="about-hero">
+        <PageHero className="about-hero">
           <SplitMediaSection
             as="div"
-            className="layout-container about-hero__grid"
+            className="about-hero__grid"
             contentClassName="about-hero__content"
             mediaClassName="about-hero__portrait"
             columns="1fr 1fr"
@@ -114,7 +116,7 @@ export default function About() {
               <p className="hero-summary">I help therapists, coaches, authors, and education brands build digital presences that attract the right people, communicate with clarity, and create lasting impact.</p>
               <a className="button button--green" href="#contact">Let’s work together <FiArrowRight /></a>
           </SplitMediaSection>
-        </section>
+        </PageHero>
 
         <section className="about-story layout-container">
           <div className="about-story__content">
@@ -154,11 +156,10 @@ export default function About() {
         </section>
 
         <section className="about-testimonial" id="contact">
-          <div className="layout-container"><h2>Let’s create a digital presence that reflects your value and grows <em>your impact.</em></h2><blockquote>“Rose and her team completely transformed our online presence. Our enquiries increased by 3x in the first two months.”<cite>— Sarah K., EMDR Therapist</cite></blockquote><div><a className="button button--acid" href="mailto:hello@presencebloom.com">Book a free discovery call <FiArrowRight /></a><small>No pressure. Just possibilities.</small></div></div>
+          <div className="layout-container"><h2>Let’s create a digital presence that reflects your value and grows <em>your impact.</em></h2><blockquote>“Rose and her team completely transformed our online presence. Our enquiries increased by 3x in the first two months.”<cite>— Sarah K., EMDR Therapist</cite></blockquote><div><a className="button button--acid" href={DISCOVERY_CALL_URL}>Book a free discovery call <FiArrowRight /></a><small>No pressure. Just possibilities.</small></div></div>
         </section>
       </main>
 
-      <footer><div className="layout-container site-footer__grid"><div className="site-footer__about"><a className="site-brand" href="/"><FiFeather /><span>Presence<br />Bloom</span></a><p>Websites, landing pages, and Meta ads for experts who change lives.</p><div><FiInstagram /><FiLinkedin /><FiMail /></div></div><div><b>Services</b><a href="/services#websites">Websites</a><a href="/services#landing-pages">Landing Pages</a><a href="/services#meta-ads">Meta Ads</a></div><div><b>Company</b><a href="/about">About</a><a href="/case-study">Case Studies</a><a href="/blog">Blog</a></div><div><b>Resources</b><a href="/blog">Guides</a><a href="/#tools">Templates</a><a href="/#tools">Tools</a></div><div className="site-footer__signup"><b>Stay connected</b><p>Get insights and strategies delivered to your inbox.</p><div><input type="email" placeholder="Your email address" aria-label="Your email address" /><button aria-label="Subscribe"><FiArrowRight /></button></div></div><div className="site-footer__legal">© 2026 Presence Bloom<br />All rights reserved.</div></div></footer>
     </>
   );
 }

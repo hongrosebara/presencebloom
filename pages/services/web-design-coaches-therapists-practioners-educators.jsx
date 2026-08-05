@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-html-link-for-pages */
 import Head from "next/head";
 import SiteHeader from "../../components/SiteHeader";
+import PageHero from "../../components/PageHero";
 import {
   FiArrowRight,
   FiCheck,
@@ -92,8 +93,7 @@ export default function WebDesignService() {
       <SiteHeader />
 
     <main className="web-design-page">
-      <section className="web-design-hero">
-        <div className="layout-container web-design-hero__grid">
+      <PageHero className="web-design-hero" innerClassName="web-design-hero__grid">
           <div>
             <p className="eyebrow eyebrow--hero">Web design</p>
             <h1 className="hero-heading hero-heading--serif">Beautiful websites<br />that help your<br /><em>practice grow.</em></h1>
@@ -101,11 +101,10 @@ export default function WebDesignService() {
             <div className="web-design-hero__benefits"><span><FiFeather />Strategic</span><span><FiSmartphone />Responsive</span><span><FiShield />Reliable</span></div>
           </div>
           <div className="web-design-hero__image" role="img" aria-label="A calm, professional therapy website displayed on a laptop" />
-        </div>
-      </section>
+      </PageHero>
 
       <section className="website-options layout-container" id="options">
-        <div className="section-heading"><FiFeather /><h2>Choose the option that’s right for you</h2><p>Two thoughtful ways to launch a website that meets you where your practice is today.</p></div>
+        <div className="section-heading"><p className="eyebrow">Choose your path</p><h2>Choose the option that’s right for you</h2><p>Two thoughtful ways to launch a website that meets you where your practice is today.</p></div>
         <div className="website-options__grid">
           <article className="website-option website-option--starter">
             <div className="website-option__content"><span className="website-option__icon"><FiFeather /></span><p className="eyebrow">For newer practices</p><h3>Presence Bloom Starters</h3><p>A beautifully structured one-page website for coaches, therapists, practitioners, and educators who want to launch with clarity.</p><h4>Perfect if you:</h4><ul>{starterPoints.map((point) => <li key={point}><FiCheck />{point}</li>)}</ul><a className="button button--green" href="mailto:hello@presencebloom.com?subject=Starter%20website">Explore starter websites <FiArrowRight /></a></div>
@@ -138,6 +137,5 @@ export default function WebDesignService() {
       <section className="web-design-cta" id="contact"><div className="layout-container"><div className="web-design-cta__image" /><div><p className="eyebrow">Ready when you are</p><h2>Ready to create a website that truly represents you?</h2><p>Let’s build a thoughtful digital home that connects, converts, and grows with your practice.</p><a className="button button--green" href="mailto:hello@presencebloom.com?subject=Website%20project">Let’s talk <FiArrowRight /></a></div><div className="web-design-cta__values"><span><FiFeather />Personal approach</span><span><FiShield />Trusted &amp; secure</span><span><FiHeart />Here for you</span></div></div></section>
     </main>
 
-    <footer><div className="layout-container site-footer__grid"><div className="site-footer__about"><a className="site-brand" href="/"><FiFeather /><span>Presence<br />Bloom</span></a><p>Websites, landing pages, and Meta ads for experts who change lives.</p><div><FiInstagram /><FiLinkedin /><FiMail /></div></div><div><b>Services</b><a href={slug}>Web Design</a><a href="/services#landing-pages">Landing Pages</a><a href="/services#meta-ads">Meta Ads</a></div><div><b>Company</b><a href="/about">About</a><a href="/case-study">Case Studies</a><a href="/blog">Insights</a></div><div><b>Resources</b><a href="/blog">Guides</a><a href="/#tools">Templates</a><a href="/#tools">Tools</a></div><div className="site-footer__legal">© 2026 Presence Bloom<br />All rights reserved.</div></div></footer>
   </>;
 }

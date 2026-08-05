@@ -1,6 +1,8 @@
 /* eslint-disable @next/next/no-html-link-for-pages */
 import Head from "next/head";
 import SiteHeader from "../components/SiteHeader";
+import PageHero from "../components/PageHero";
+import ConsultationCta from "../components/ConsultationCta";
 import { useState } from "react";
 import {
   FiArrowRight,
@@ -58,8 +60,7 @@ export default function Blog({ posts, featuredPost }) {
       <SiteHeader />
 
       <main className="blog-page">
-        <section className="blog-hero">
-          <div className="layout-container blog-hero__grid">
+        <PageHero className="blog-hero" innerClassName="blog-hero__grid">
             <div>
               <p className="eyebrow eyebrow--hero">Blog</p>
               <h1 className="hero-heading hero-heading--serif">Insights that help<br />you <em>grow.</em></h1>
@@ -67,8 +68,7 @@ export default function Blog({ posts, featuredPost }) {
               <a className="button button--green" href="/services">Explore our services <FiArrowRight /></a>
             </div>
             <div className="blog-hero__image" role="img" aria-label="Presence Bloom website displayed on a laptop in a warm creative workspace" />
-          </div>
-        </section>
+        </PageHero>
 
         <section className="blog-filter">
           <div className="layout-container">
@@ -110,18 +110,9 @@ export default function Blog({ posts, featuredPost }) {
           </section>
         </section>
 
-        <section className="case-study-cta">
-          <div className="layout-container">
-            <h2>Ready to grow<br />your <em>presence?</em></h2>
-            <p>Let’s create a digital presence that reflects your value and grows your impact.</p>
-            <div><a className="button button--acid" href="mailto:hello@presencebloom.com">Book a free discovery call <FiArrowRight /></a><small>No pressure. Just possibilities.</small></div>
-          </div>
-        </section>
+        <ConsultationCta description="Let’s create a digital presence that reflects your value and grows your impact." note="No pressure. Just possibilities." />
       </main>
 
-      <footer>
-        <div className="layout-container site-footer__grid"><div className="site-footer__about"><a className="site-brand" href="/"><FiFeather /><span>Presence<br />Bloom</span></a><p>Websites, landing pages, and Meta ads for experts who change lives.</p><div><FiInstagram /><FiLinkedin /><FiMail /></div></div><div><b>Services</b><a href="/#services">Web Design</a><a href="/#services">Landing Pages</a><a href="/#services">Meta Ads</a><a href="/#services">Strategy &amp; Support</a></div><div><b>Company</b><a href="/#about">About</a><a href="/#about">Our Approach</a><a href="/case-study">Case Studies</a><a href="/blog">Blog</a></div><div><b>Resources</b><a href="/blog">Guides</a><a href="/#tools">Templates</a><a href="/#tools">Tools</a><a href="/#contact">FAQs</a></div><div className="site-footer__signup"><b>Stay connected</b><p>Get insights and strategies delivered to your inbox.</p><div><input type="email" placeholder="Your email address" aria-label="Your email address" /><button aria-label="Subscribe"><FiArrowRight /></button></div></div><div className="site-footer__legal">© 2026 Presence Bloom<br />All rights reserved.</div></div>
-      </footer>
     </>
   );
 }

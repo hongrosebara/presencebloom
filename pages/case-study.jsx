@@ -2,6 +2,9 @@
 import Head from "next/head";
 import SiteHeader from "../components/SiteHeader";
 import SplitMediaSection from "../components/SplitMediaSection";
+import PageHero from "../components/PageHero";
+import ConsultationCta from "../components/ConsultationCta";
+import SplitContentBand from "../components/SplitContentBand";
 import {
   FiArrowLeft,
   FiArrowRight,
@@ -51,8 +54,7 @@ export default function CaseStudy() {
       <SiteHeader />
 
       <main className="case-study-page">
-        <section className="case-study-hero">
-          <div className="layout-container">
+        <PageHero className="case-study-hero">
             <a className="case-study-hero__back" href="/"><FiArrowLeft /> Back to all case studies</a>
             <div className="case-study-hero__grid">
               <div className="case-study-hero__content">
@@ -66,23 +68,27 @@ export default function CaseStudy() {
               </div>
               <div className="case-study-hero__image" role="img" aria-label="Presence Bloom therapy website displayed on a laptop" />
             </div>
-          </div>
-        </section>
+        </PageHero>
 
-        <section className="case-study-challenge">
-          <div className="case-study-challenge__content">
+        <SplitContentBand
+          className="case-study-challenge"
+          columns="41% 59%"
+          primaryWidth="var(--case-primary-width)"
+          primaryClassName="case-study-challenge__content"
+          secondaryClassName="case-study-challenge__list"
+          primary={<>
             <p className="eyebrow eyebrow--acid">The challenge</p>
             <h2>An amazing therapist.<br />A website that didn’t reflect it.</h2>
             <p>The client had an incredible program and transformation to offer, but her website and messaging weren’t connecting with the right people.</p>
-          </div>
-          <ul>
+          </>}
+          secondary={<ul>
             <li>Outdated branding that didn’t stand out</li>
             <li>Confusing website structure</li>
             <li>Low lead generation and low conversions</li>
             <li>Messaging that didn’t resonate</li>
             <li>No clear path from visitor to client</li>
-          </ul>
-        </section>
+          </ul>}
+        />
 
         <SplitMediaSection
           id="approach"
@@ -90,6 +96,8 @@ export default function CaseStudy() {
           contentClassName="case-study-approach__content"
           mediaClassName="case-study-approach__image"
           columns="var(--case-split)"
+          contentWidth="var(--case-primary-width)"
+          fullBleed
           imageAlt="Responsive therapy website shown on desktop and mobile devices"
         >
             <p className="eyebrow eyebrow--acid">Our approach</p>
@@ -118,18 +126,9 @@ export default function CaseStudy() {
           <div className="case-study-process__steps">{process.map(([number, title, text]) => <article key={number}><span>{number}</span><strong>{title}</strong><p>{text}</p></article>)}</div>
         </section>
 
-        <section className="case-study-cta">
-          <div className="layout-container">
-            <h2>Ready to grow<br />your <em>presence?</em></h2>
-            <p>Let’s create a brand and website that attracts your ideal clients and fills your programs.</p>
-            <div><a className="button button--acid" href="mailto:hello@presencebloom.com">Book a free discovery call <FiArrowRight /></a><small>No pressure. Just possibilities.</small></div>
-          </div>
-        </section>
+        <ConsultationCta description="Let’s create a brand and website that attracts your ideal clients and fills your programs." note="No pressure. Just possibilities." />
       </main>
 
-      <footer>
-        <div className="layout-container site-footer__grid"><div className="site-footer__about"><a className="site-brand" href="/"><FiFeather /><span>Presence<br />Bloom</span></a><p>Websites, landing pages, and Meta ads for experts who change lives.</p><div><FiInstagram /><FiLinkedin /><FiMail /></div></div><div><b>Services</b><a href="/#services">Web Design</a><a href="/#services">Landing Pages</a><a href="/#services">Meta Ads</a><a href="/#services">Strategy &amp; Support</a></div><div><b>Tools</b><a href="/#tools">All Tools</a><a href="/#tools">Calculators</a><a href="/#tools">Templates</a><a href="/#tools">Resources</a></div><div><b>Company</b><a href="/#about">About</a><a href="/#about">Our Approach</a><a href="/case-study">Case Studies</a><a href="/#contact">Contact</a></div><div><b>Resources</b><a href="/#blog">Blog</a><a href="/#blog">Guides</a><a href="/case-study">Case Studies</a></div><div className="site-footer__legal">© 2026 Presence Bloom<br />All rights reserved.</div></div>
-      </footer>
     </>
   );
 }

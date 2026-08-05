@@ -2,6 +2,8 @@
 import Head from "next/head";
 import SiteHeader from "../components/SiteHeader";
 import SplitMediaSection from "../components/SplitMediaSection";
+import PageHero from "../components/PageHero";
+import ConsultationCta from "../components/ConsultationCta";
 import { FiArrowRight, FiBarChart2, FiFeather, FiInstagram, FiLinkedin, FiMail, FiMenu, FiMonitor, FiUsers, FiX } from "react-icons/fi";
 import { getAllPosts } from "../lib/blog";
 
@@ -27,15 +29,14 @@ export default function Home({ insightPosts }) {
       <SiteHeader />
 
       <main>
-        <section className="home-hero">
-          <div className="home-hero__art" />
-          <div className="layout-container home-hero__inner"><div className="home-hero__copy">
+        <PageHero className="home-hero" innerClassName="home-hero__inner" backdrop={<div className="home-hero__art" />}>
+          <div className="home-hero__copy">
             <p className="eyebrow eyebrow--hero">Websites. Landing pages. Meta ads.</p>
             <h1 className="hero-heading hero-heading--serif">Web design<br />that <em>grows</em> your<br />presence.</h1>
             <p className="hero-summary">Conversion-focused websites, high-performing landing pages, copywriting and data-driven Meta ads for therapists, coaches, authors, and education businesses.</p>
             <div className="button-group"><a className="button button--dark" href="#contact">Work with us <FiArrowRight /></a><LinkArrow href="#tools">Explore our tools</LinkArrow></div>
-          </div></div>
-        </section>
+          </div>
+        </PageHero>
 
         <SplitMediaSection
           id="about"
@@ -71,18 +72,13 @@ export default function Home({ insightPosts }) {
           </article>)}</div>
         </section>
 
-        <section className="home-cta" id="contact">
-          <div className="home-cta__inner">
-            <div className="home-cta__flowers">✾ ❀ ✾</div>
-            <h2>Ready to grow<br />your <em>presence?</em></h2>
-            <div className="home-cta__action"><p>Let’s build a digital presence that reflects your value and grows your impact.</p><a className="button button--dark" href="mailto:hello@presencebloom.com">Book a free consultation <FiArrowRight /></a></div>
-          </div>
-        </section>
+        <ConsultationCta
+          id="contact"
+          description="Let’s build a digital presence that reflects your value and grows your impact."
+          note="No pressure. Just possibilities."
+        />
       </main>
 
-      <footer>
-        <div className="layout-container site-footer__grid"><div className="site-footer__about"><a className="site-brand" href="#"><FiFeather /><span>Presence<br />Bloom</span></a><p>Websites, landing pages, and Meta ads for experts who change lives.</p><div><FiInstagram /><FiLinkedin /><FiMail /></div></div><div><b>Services</b><a href="#">Web Design</a><a href="#">Landing Pages</a><a href="#">Meta Ads</a><a href="#">Strategy & Support</a></div><div><b>Tools</b><a href="#">All Tools</a><a href="#">Calculators</a><a href="#">Templates</a><a href="#">Resources</a></div><div><b>Company</b><a href="#">About</a><a href="#">Our Approach</a><a href="#">Process</a><a href="#">Contact</a></div><div><b>Resources</b><a href="#">Blog</a><a href="#">Guides</a><a href="#">Case Studies</a><a href="#">Templates</a></div><div className="site-footer__legal">© 2026 Presence Bloom<br />All rights reserved.</div></div>
-      </footer>
     </>
   );
 }

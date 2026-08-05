@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-html-link-for-pages */
 import Head from "next/head";
 import SiteHeader from "../../components/SiteHeader";
+import PageHero from "../../components/PageHero";
 import SplitMediaSection from "../../components/SplitMediaSection";
 import {
   FiArrowRight,
@@ -89,8 +90,7 @@ export default function LandingPageService() {
       <SiteHeader />
 
     <main className="landing-page-service">
-      <section className="landing-page-hero">
-        <div className="layout-container landing-page-hero__grid">
+      <PageHero className="landing-page-hero" innerClassName="landing-page-hero__grid">
           <div>
             <p className="eyebrow eyebrow--hero">Landing and campaign page design</p>
             <h1 className="hero-heading hero-heading--serif">Pages that convert<br />visitors into <em>action.</em></h1>
@@ -99,8 +99,7 @@ export default function LandingPageService() {
             <div className="button-group"><a className="button button--green" href="#examples">View examples <FiArrowRight /></a><a className="text-link" href="#contact">Plan your page <FiArrowRight /></a></div>
           </div>
           <div className="landing-page-hero__image" role="img" aria-label="A campaign landing page displayed on desktop and mobile" />
-        </div>
-      </section>
+      </PageHero>
 
       <section className="landing-page-types layout-container">
         <div className="section-heading"><p className="eyebrow">One goal. One focused journey.</p><h2>Pages for every offer and every stage.</h2><p>From first interest to final registration, each page is shaped around the action that matters most.</p></div>
@@ -122,9 +121,8 @@ export default function LandingPageService() {
 
       <section className="landing-page-examples layout-container" id="examples"><div className="section-heading"><p className="eyebrow">Recent pages</p><h2>Focused experiences for every campaign.</h2></div><div className="landing-page-examples__grid">{examples.map(([title, image]) => <a href="/case-study" key={title}><span style={{ backgroundImage: `url("${image}")` }} /><strong>{title}</strong></a>)}</div></section>
 
-      <section className="web-design-cta" id="contact"><div className="layout-container"><div className="landing-page-cta__image" /><div><p className="eyebrow">Ready to convert?</p><h2>Ready to create a page that gets results?</h2><p>Let’s design a focused campaign experience that attracts the right people and makes taking action feel easy.</p><a className="button button--green" href="mailto:hello@presencebloom.com?subject=Landing%20page%20project">Let’s plan your page <FiArrowRight /></a></div><div className="web-design-cta__values"><span><FiTarget />Focused strategy</span><span><FiCheck />Conversion led</span><span><FiSmartphone />Mobile ready</span></div></div></section>
+      <section className="web-design-cta landing-page-cta" id="contact"><div className="layout-container"><div className="landing-page-cta__content"><p className="eyebrow">Ready to convert?</p><h2>Ready to create a page that gets results?</h2><p>Let’s design a focused campaign experience that attracts the right people and makes taking action feel easy.</p><a className="button button--green" href="mailto:hello@presencebloom.com?subject=Landing%20page%20project">Let’s plan your page <FiArrowRight /></a></div><div className="web-design-cta__values"><span><FiTarget />Focused strategy</span><span><FiCheck />Conversion led</span><span><FiSmartphone />Mobile ready</span></div></div></section>
     </main>
 
-    <footer><div className="layout-container site-footer__grid"><div className="site-footer__about"><a className="site-brand" href="/"><FiFeather /><span>Presence<br />Bloom</span></a><p>Websites, landing pages, and Meta ads for experts who change lives.</p><div><FiInstagram /><FiLinkedin /><FiMail /></div></div><div><b>Services</b><a href="/services/web-design-coaches-therapists-practioners-educators">Web Design</a><a href={slug}>Landing Pages</a><a href="/services#meta-ads">Meta Ads</a></div><div><b>Company</b><a href="/about">About</a><a href="/case-study">Case Studies</a><a href="/blog">Insights</a></div><div><b>Resources</b><a href="/blog">Guides</a><a href="/#tools">Templates</a><a href="/#tools">Tools</a></div><div className="site-footer__legal">© 2026 Presence Bloom<br />All rights reserved.</div></div></footer>
   </>;
 }

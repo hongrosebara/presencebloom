@@ -1,6 +1,8 @@
 /* eslint-disable @next/next/no-html-link-for-pages */
 import Head from "next/head";
 import SiteHeader from "../../components/SiteHeader";
+import ConsultationCta from "../../components/ConsultationCta";
+import { DISCOVERY_CALL_URL } from "../../lib/site";
 import { MDXRemote } from "next-mdx-remote";
 import { serialize } from "next-mdx-remote/serialize";
 import {
@@ -143,7 +145,7 @@ export default function BlogPost({ post, mdxSource, headings, relatedPosts }) {
             <div className="article-content__cta">
               <p className="eyebrow">Ready for a stronger website?</p>
               <h2>Build a presence that helps the right clients find you.</h2>
-              <a className="button button--pink" href="mailto:hello@presencebloom.com">Book a free discovery call <FiArrowRight /></a>
+              <a className="button button--pink" href={DISCOVERY_CALL_URL}>Book a free discovery call <FiArrowRight /></a>
             </div>
           </article>
         </div>
@@ -153,10 +155,9 @@ export default function BlogPost({ post, mdxSource, headings, relatedPosts }) {
           <div className="related-posts__grid">{relatedPosts.map((related) => <a href={`/blog/${related.slug}`} key={related.slug}><span className="post-card__image" style={{ backgroundImage: `url("${related.image}")` }} /><p className="eyebrow">{related.category}</p><h3>{related.title}</h3></a>)}</div>
         </section>}
 
-        <section className="case-study-cta"><div className="layout-container"><h2>Ready to grow<br />your <em>presence?</em></h2><p>Let’s create a digital presence that reflects your value and grows your impact.</p><div><a className="button button--acid" href="mailto:hello@presencebloom.com">Book a free discovery call <FiArrowRight /></a><small>No pressure. Just possibilities.</small></div></div></section>
+        <ConsultationCta description="Let’s create a digital presence that reflects your value and grows your impact." note="No pressure. Just possibilities." />
       </main>
 
-      <footer><div className="layout-container site-footer__grid"><div className="site-footer__about"><a className="site-brand" href="/"><FiFeather /><span>Presence<br />Bloom</span></a><p>Websites, landing pages, and Meta ads for experts who change lives.</p><div><FiInstagram /><FiLinkedin /><FiMail /></div></div><div><b>Services</b><a href="/#services">Web Design</a><a href="/#services">Landing Pages</a><a href="/#services">Meta Ads</a></div><div><b>Company</b><a href="/#about">About</a><a href="/case-study">Case Studies</a><a href="/blog">Blog</a></div><div><b>Resources</b><a href="/blog">Guides</a><a href="/#tools">Templates</a><a href="/#tools">Tools</a></div><div className="site-footer__signup"><b>Stay connected</b><p>Get insights and strategies delivered to your inbox.</p><div><input type="email" placeholder="Your email address" aria-label="Your email address" /><button aria-label="Subscribe"><FiArrowRight /></button></div></div><div className="site-footer__legal">© 2026 Presence Bloom<br />All rights reserved.</div></div></footer>
     </>
   );
 }
