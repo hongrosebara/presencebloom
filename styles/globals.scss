@@ -96,9 +96,9 @@
   --text-mobile-nav: var(--text-heading-xs);
 
   /* Brand lockup sizing */
-  --brand-logo-width:21rem;
-  --brand-logo-width-tablet:18rem;
-  --brand-logo-width-mobile:15.5rem;
+  --brand-logo-width:19rem;
+  --brand-logo-width-tablet:16rem;
+  --brand-logo-width-mobile:13.5rem;
 
   /* Shared page-hero typography */
   --hero-title-size: var(--text-page-title);
@@ -730,7 +730,7 @@
   --about-hero-height:35rem;
   --about-hero-title:var(--text-page-title-serif);
   --about-portrait-size:100%;
-  --about-portrait-position:50% 0%;
+  --about-portrait-position:50% 30%;
   --about-portrait-image:url("/rose-founder-sofa-refreshed.png");
   --about-portrait-scale:cover;
   --about-portrait-fade:linear-gradient(to right,transparent 0%,rgb(0 0 0 / 3%) 6%,rgb(0 0 0 / 10%) 12%,rgb(0 0 0 / 24%) 18%,rgb(0 0 0 / 45%) 24%,rgb(0 0 0 / 68%) 30%,rgb(0 0 0 / 86%) 35%,#000 40%);
@@ -758,7 +758,7 @@
 .about-hero h1{font:var(--about-hero-title)/.98 var(--font-serif);letter-spacing:-.035em;margin:.5rem 0 1.5rem}
 .about-hero h1 em,.about-story h2 em,.about-background h2 em,.about-tools h2 em,.about-testimonial h2 em{color:var(--color-pink);font-weight:400}
 .about-hero__grid>div:first-child>p:not(.eyebrow){font-size:var(--text-lg);margin-bottom:1.5rem}
-.about-hero__portrait{width:var(--about-portrait-size);height:100%;min-height:var(--about-hero-height);background-image:var(--about-portrait-image);background-position:var(--about-portrait-position);background-size:var(--about-portrait-scale);background-repeat:no-repeat;background-color:transparent;-webkit-mask-image:var(--about-portrait-fade);mask-image:var(--about-portrait-fade)}
+.about-hero__portrait{--split-media-position:var(--about-portrait-position);--split-media-size:var(--about-portrait-scale);width:var(--about-portrait-size);height:100%;min-height:var(--about-hero-height);background-image:var(--about-portrait-image);background-color:transparent;-webkit-mask-image:var(--about-portrait-fade);mask-image:var(--about-portrait-fade)}
 .about-story{padding-block:var(--case-section-padding);display:grid;grid-template-columns:.9fr 1.6fr;gap:var(--about-grid-gap)}
 .about-story h2,.about-background h2,.about-tools h2{font:var(--about-section-heading)/1.08 var(--font-serif);margin:.5rem 0 1rem}
 .about-story__content p:not(.eyebrow){font-size:var(--about-body-text);line-height:var(--about-body-leading)}
@@ -775,7 +775,7 @@
 .about-values article:first-child{padding-left:0}
 .about-values article:last-child{border:0}
 .about-values svg{color:var(--color-pink);font-size:var(--text-icon)}
-.about-values h3{font-size:var(--about-value-title);line-height:1.3;margin:.8rem 0 .5rem}
+.about-values h3{font-size:var(--about-value-title);font-weight:700;line-height:1.3;margin:.8rem 0 .5rem}
 .about-values p{font-size:var(--about-value-copy);line-height:1.55}
 .about-background{background:linear-gradient(90deg,var(--color-paper) 0 48%,transparent 62%),url("/insight-landing-pages.png") center right/cover no-repeat}
 .about-background__grid{min-height:37.5rem;display:grid;grid-template-columns:1fr 1fr;align-items:center}
@@ -825,7 +825,7 @@
   .about-hero{background:var(--color-paper)}
   .about-hero__grid{grid-template-columns:1fr;padding-top:3rem}
   .about-hero__grid>div:first-child{padding-right:0}
-  .about-hero__portrait{width:calc(100% + var(--gutter));height:var(--about-mobile-portrait-height);min-height:0;margin:3rem calc(var(--gutter) / -2) 0;-webkit-mask-image:none;mask-image:none;background-position:50% 34%;background-size:cover}
+  .about-hero__portrait{--split-media-position:50% 30%;--split-media-size:cover;width:calc(100% + var(--gutter));height:var(--about-mobile-portrait-height);min-height:0;margin:3rem calc(var(--gutter) / -2) 0;-webkit-mask-image:none;mask-image:none}
   .about-story__stats{grid-template-columns:1fr 1fr;gap:2rem 1rem}
   .about-story__stats article:nth-child(2){border:0}
   .about-values__grid{grid-template-columns:1fr 1fr}
@@ -1200,8 +1200,8 @@ main section,
 .split-media__media{
   width:100%;
   height:100%;
-  background-position:center;
-  background-size:cover;
+  background-position:var(--split-media-position,center);
+  background-size:var(--split-media-size,cover);
   background-repeat:no-repeat;
 }
 .split-media--full-bleed{
@@ -1421,7 +1421,12 @@ footer{padding-block:var(--space-7)}
   width:min(100%,19rem);
   margin-bottom:var(--space-4);
 }
-.site-footer__brand img{display:block;width:100%;height:auto}
+.site-footer__brand img{
+  display:block;
+  width:100%;
+  height:auto;
+  filter:invert(1);
+}
 .site-footer__about p{
   max-width:18rem;
   margin:0 0 var(--space-4);

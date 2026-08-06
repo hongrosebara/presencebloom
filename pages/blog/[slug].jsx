@@ -49,7 +49,7 @@ export default function BlogPost({ post, mdxSource, headings, relatedPosts }) {
         slogan: SITE_SEO.siteSlogan,
         logo: {
           "@type": "ImageObject",
-          url: `${SITE_SEO.siteUrl}/favicon-32x32.png`,
+          url: `${SITE_SEO.siteUrl}/favicon-96x96.png`,
         },
       },
       {

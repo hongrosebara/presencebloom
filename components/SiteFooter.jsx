@@ -26,7 +26,7 @@ export default function SiteFooter() {
       <div className="layout-container site-footer__grid">
         <div className="site-footer__about">
           <Link className="site-footer__brand" href="/" aria-label="Presence Bloom home">
-            <img src="/presence-bloom-wordmark-light.png" width="1568" height="143" alt="Presence Bloom" />
+            <img src="/presence-bloom-header-logo.png" width="1200" height="320" alt="Presence Bloom" />
           </Link>
           <p>Websites, landing pages, and Meta ads for experts who change lives.</p>
           <div className="site-footer__socials">

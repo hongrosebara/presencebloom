@@ -21,9 +21,9 @@ export default function SiteHeader() {
       <Link className="site-brand" href="/" onClick={closeMenu} aria-label="Presence Bloom home">
         <img
           className="site-brand__logo"
-          src="/presence-bloom-wordmark-black.png"
-          width="1568"
-          height="143"
+          src="/presence-bloom-header-logo.png"
+          width="1200"
+          height="320"
           alt="Presence Bloom"
         />
       </Link>
