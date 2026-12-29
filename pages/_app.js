@@ -5,7 +5,7 @@ const MyApp = ({ Component, pageProps }) => {
   return (
     <>
       <Component {...pageProps} />
-      <SiteFooter />
+      {!Component.customFooter && <SiteFooter />}
     </>
   );
 };

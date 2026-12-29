@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vibe code your first website · Presence Bloom</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap');
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf4;color:#201916;font:17px/1.55 'DM Sans',Arial,sans-serif}
+header,main,footer{width:min(90%,1120px);margin:auto}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding:26px 0;border-bottom:1px solid #dfd6ce}
+a{color:inherit;text-underline-offset:4px}
+.brand,h1,h2,.demo strong{font:400 clamp(38px,4.4vw,62px)/1.05 'DM Serif Display',Georgia,serif;letter-spacing:-.04em;margin:0}
+.brand{font-size:30px;text-decoration:none;color:#9236a8}
+main{display:grid;grid-template-columns:235px minmax(0,1fr);gap:7%;padding:56px 0}
+aside{font-size:15px}
+progress{display:block;width:100%;height:8px;accent-color:#9236a8;margin:14px 0 24px}
+button,input,textarea,select{font:inherit;color:inherit}
+button,.button{border:none;cursor:pointer;background:#201916;color:white;padding:13px 22px;font-size:16px;font-weight:600;border-radius:32px;text-decoration:none;display:inline-block}
+button:hover,.button:hover{background:#752489;color:white}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #9236a8;outline-offset:3px}
+nav button,.plain{color:inherit;background:transparent;text-align:left;border-radius:8px;padding:12px}
+nav button{display:block;width:100%;margin-bottom:5px}
+nav [aria-current]{background:#ede3f8;color:#752489}
+small{display:block;color:#625b57;font-size:14px;margin:12px 0}
+.kicker{font-size:13px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:#752489;margin:0 0 14px}
+h1:focus{outline:none}
+h2{font-size:30px;margin:28px 0 12px}
+em{color:#9236a8}
+.bottom{border-top:1px solid #dfd6ce;padding-top:22px;margin-top:32px}
+.demo{background:#ede3f8;padding:clamp(22px,4vw,48px);border-radius:16px;margin:24px 0}
+.demo strong{font-size:clamp(30px,3vw,46px);display:block}
+.demo.dark{background:#32203e;color:white}
+.demo span{display:inline-block;padding:9px 18px;font-size:14px;background:white;color:#211912;border-radius:24px}
+blockquote{border-left:3px solid #9236a8;padding:8px 18px;margin:16px 0;background:#f4eefa}
+label{display:block;font-weight:600;margin:18px 0 6px}
+input,textarea{width:100%;padding:13px;border:1px solid #9b8e86;background:#fff;border-radius:8px}
+textarea{min-height:320px;font-size:16px}
+input[type=checkbox]{width:20px;height:20px;vertical-align:middle;accent-color:#752489;margin-right:10px}
+li{margin:14px 0}
+footer{padding:20px 0 45px;border-top:1px solid #dfd6ce;font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:760px){main{display:block;padding:24px 0}nav{display:flex;gap:5px;margin-bottom:24px}nav button{flex:1;text-align:center;padding:10px 4px}nav span{display:none}progress{margin-bottom:10px}.brand{font-size:25px}header{font-size:14px}.bottom button{padding:12px 14px;font-size:14px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/">Presence Bloom</a><a href="/">Exit class ↗</a></header>
+<main>
+<aside>
+<b id="count"></b><progress id="progress" max="5" value="0" aria-label="Completed lessons"></progress>
+<nav aria-label="Lessons"></nav>
+</aside>
+<div>
+<p class="kicker" id="step">Free masterclass · 30 minutes</p>
+<noscript>Enable JavaScript to use the prompt generator and move through the lessons.</noscript>
+<section>
+<h1 tabindex="-1">Vibe code your <em>first website.</em></h1>
+<p>Hi, I’m Rose. In five lessons you’ll turn one product or service into a website preview. Have a laptop and an AI coding tool that can preview a web page handy for lesson four.</p>
+<h2>Try giving design feedback</h2>
+<p>Vibe coding means describing what you want, checking the result and asking AI for specific changes. Try this example from a mindfulness website.</p>
+<blockquote id="request">“Use a deep plum background and change the button to ‘Read the journal’.”</blockquote>
+<div class="demo" id="demo"><strong>Everyday Cultivation</strong><p>Explore mindful movement and daily practice.</p><span id="action">Learn more</span></div>
+<button id="try">Preview the change</button>
+<small>This example is interactive. The button inside the design is a sample.</small>
+<p>Notice how “Read the journal” tells a customer exactly what to expect. Choose one action for your own page next.</p>
+</section>
+<section hidden>
+<h1 tabindex="-1">Plan <em>one page.</em></h1>
+<p>Think of a customer opening your site on their phone. What do they need to understand before they buy or book?</p>
+<form id="brief">
+<label for="business">Business name</label><input id="business" required maxlength="100" placeholder="Everyday Cultivation">
+<label for="offer">What do you sell?</label><input id="offer" required maxlength="300" placeholder="Guided Taiji classes">
+<label for="audience">Who is it for?</label><input id="audience" required maxlength="240" placeholder="Beginners interested in mindful movement">
+<label for="colours">Preferred colours</label><input id="colours" required maxlength="120" placeholder="Forest green, cream and blush pink">
+<label for="style">How should your page feel?</label><input id="style" required maxlength="180" placeholder="Warm and editorial, with big photographs">
+<label for="goal">What should visitors do?</label><input id="goal" required maxlength="180" placeholder="Read the journal">
+<small>Use public business details only. Skip passwords, private contact information and customer data.</small>
+</form>
+</section>
+<section hidden>
+<h1 tabindex="-1">Your website <em>prompt.</em></h1>
+<p>Here’s the brief you’ll give your AI tool. Check that the offer and the main action are clear. Go back to change your answers.</p>
+<label for="prompt">Your personalised instructions</label>
+<textarea id="prompt" readonly></textarea>
+<div class="row"><button id="copy">Copy prompt</button><a id="download" download="my-website-prompt.txt">Download text file ↓</a></div>
+<small id="status" role="status"></small>
+<p>This generator combines your answers locally. You choose when to share the prompt with an AI tool.</p>
+</section>
+<section hidden>
+<h1 tabindex="-1">Build your <em>first draft.</em></h1>
+<p>Keep this tab open. In another tab, open an AI coding tool with a website preview, such as <a href="https://bolt.new/" target="_blank" rel="noopener noreferrer">Bolt ↗</a>. You may need an account. Check the usage allowance before starting.</p>
+<ol>
+<li>Start a blank project. Paste your prompt into the message box, read it over and submit it.</li>
+<li>When the tool finishes, open its web preview. If you see code only, ask it to render the page in its preview panel.</li>
+<li>Look at the first screen. Can a new visitor tell what you sell and how to take the next step?</li>
+</ol>
+<details><summary>My preview is blank</summary><p>Ask the tool to check its preview for errors, fix them and show the rendered page. If you have an index.html file, save it and open it in a browser to inspect it locally.</p></details>
+<p>Keep the project private for now. Save your draft in the tool or download the project files before closing the tab.</p>
+</section>
+<section hidden>
+<h1 tabindex="-1">Make it <em>yours.</em></h1>
+<p>Pick one improvement. Send one of these follow-up instructions in the same project and compare the result before asking for another change.</p>
+<blockquote>Rewrite the headline in eight words or fewer. Name the service and who it helps. Leave the layout alone.</blockquote>
+<blockquote>Show me the page at 375 pixels wide. Fix any clipped text and keep the main button easy to tap.</blockquote>
+<h2>Review your preview</h2>
+<label><input type="checkbox">My headline explains what I offer.</label>
+<label><input type="checkbox">The colours and words feel like my brand.</label>
+<label><input type="checkbox">I checked the mobile layout and main button.</label>
+<label><input type="checkbox">I saved my draft and noted any placeholder links.</label>
+<small>Tick each item after checking it in your AI tool.</small>
+</section>
+<section hidden>
+<h1 tabindex="-1">You’ve built your website. <em>Now what?</em></h1>
+<p>You have a preview. Keep your prompt and project files so you can return to them when your offer changes.</p>
+<div class="demo dark"><p>COURSE · COMING SOON</p><strong>From Website to Customers</strong><p>Learn how to put your site online with free hosting, turn your offer into social content and run your first ads.</p><a class="button" href="/#course">Explore the course →</a></div>
+</section>
+<div class="row bottom"><button class="plain" id="back">← Back</button><button id="next">Next →</button></div>
+</div>
+</main>
+<footer><span id="save" role="status">Progress saves in this browser.</span><button class="plain" id="clear">Clear my answers</button></footer>
+<script>
+const $=id=>document.getElementById(id);
+const sections=[...document.querySelectorAll('section')];
+const fields=[...document.querySelectorAll('#brief input')];
+const checks=[...document.querySelectorAll('[type=checkbox]')];
+const names=['Discover','Plan','Generate','Build','Refine'];
+const key='presence-bloom-class-v1';
+let step=0, unlocked=0;
+try {
+  const saved=JSON.parse(localStorage.getItem(key));
+  if(saved){
+    fields.forEach((f,i)=>f.value=saved.answers[i]||'');
+    checks.forEach((f,i)=>f.checked=!!saved.checks[i]);
+    unlocked=Math.min(5,Math.max(0,saved.unlocked|0));
+    step=Math.min(unlocked,Math.max(0,saved.step|0));
+  }
+}catch{ $('save').textContent='Storage unavailable. Keep this tab open.' }
+function save(){
+  try{
+    localStorage.setItem(key,JSON.stringify({step,unlocked,answers:fields.map(f=>f.value),checks:checks.map(c=>c.checked)}));
+    $('save').textContent='Progress saved in this browser.';
+  }catch{ $('save').textContent='Storage unavailable. Keep this tab open.' }
+}
+function generate(){
+  const [name,offer,who,colours,style,goal]=fields.map(f=>f.value.trim());
+  const text=`Build a responsive one-page website for ${name}. Show a working preview. Use one self-contained index.html with embedded CSS.
+
+Offer: ${offer}
+Audience: ${who}
+Visual style: ${style}
+Colours: ${colours}
+Main visitor action: ${goal}
+
+Start with a clear headline, one sentence about the offer and a prominent action button. Add three benefits grounded in the brief, a short explanation of how it works and a final invitation. Use plain language. Ask me for missing facts. Never invent reviews, credentials or prices.
+
+Use accessible contrast, semantic headings and a layout that works on phones. Use labelled image placeholders. Mark any missing booking or purchase link as a placeholder. Do not collect data, connect payments or publish the site. Show me what to check before launch.`;
+  $('prompt').value=text;
+  $('download').href='data:text/plain;charset=utf-8,'+encodeURIComponent(text);
+  $('status').textContent='';
+}
+const nav=names.map((name,i)=>{
+  const button=document.createElement('button');
+  button.innerHTML='0'+(i+1)+' <span>'+name+'</span>';
+  button.setAttribute('aria-label',name);
+  button.onclick=()=>show(i);
+  document.querySelector('nav').append(button);
+  return button;
+});
+function show(i,focus=true){
+  step=i;
+  sections.forEach((el,j)=>el.hidden=j!==i);
+  nav.forEach((b,j)=>{
+    b.disabled=j>unlocked;
+    if(j===step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+  });
+  $('progress').value=unlocked;
+  $('count').textContent=unlocked+' of 5 lessons complete';
+  $('step').textContent=i===5?'Masterclass complete':'Lesson '+(i+1)+' of 5 · '+[3,5,3,12,7][i]+' min';
+  $('back').hidden=i===0;
+  $('next').hidden=i===5;
+  $('next').textContent=['Plan my page →','Generate my prompt →','Build my website →','Refine my draft →','Finish class →'][i]||'';
+  if(i===2)generate();
+  if(focus){save();sections[i].querySelector('h1').focus({preventScroll:true});window.scrollTo(0,0)}
+}
+$('brief').oninput=e=>{
+  e.target.setCustomValidity('');
+  unlocked=1;
+  checks.forEach(c=>c.checked=false);
+  show(1,false);save();
+};
+$('brief').onsubmit=e=>{e.preventDefault();$('next').click()};
+checks.forEach(c=>c.onchange=()=>{unlocked=4;show(4,false);save()});
+$('next').onclick=()=>{
+  if(step===1){
+    fields.forEach(f=>f.setCustomValidity(f.value.trim()?'':'Please add your answer.'));
+    if(!$('brief').reportValidity())return;
+  }
+  if(step===4){
+    const missing=checks.find(c=>!c.checked);
+    if(missing){missing.focus();missing.setCustomValidity('Check this item before finishing.');missing.reportValidity();missing.setCustomValidity('');return}
+  }
+  unlocked=Math.max(unlocked,step+1);show(step+1);
+};
+$('back').onclick=()=>show(step-1);
+$('try').onclick=()=>{
+  const changed=$('demo').classList.toggle('dark');
+  $('action').textContent=changed?'Read the journal':'Learn more';
+  $('try').textContent=changed?'Show original':'Preview the change';
+};
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('prompt').value);$('status').textContent='Copied. Paste into your AI tool.'}
+  catch{$('prompt').select();$('status').textContent='Text selected. Use Copy or press ⌘C / Ctrl+C.'}
+};
+$('clear').onclick=()=>{
+  if(!confirm('Clear your answers and start the class again?'))return;
+  fields.forEach(f=>{f.value='';f.setCustomValidity('')});
+  checks.forEach(c=>c.checked=false);
+  $('prompt').value='';$('download').removeAttribute('href');
+  unlocked=0;show(0);
+};
+show(step,false);
+</script>
+</body>
+</html>
