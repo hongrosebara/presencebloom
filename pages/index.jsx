@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import Head from "next/head";
 import { FiArrowUpRight, FiArrowRight, FiPlus } from "react-icons/fi";
@@ -83,7 +84,7 @@ export default function Home() {
     <header className={s.nav}>
       <a className={s.logo} href="#top">Presence Bloom</a>
       <nav><a href="#ideas">Inspiration</a><a href="#masterclass">Free class</a><a href="#course">Course</a><a href="#about">Meet Rose</a><a href="#faq">FAQs</a></nav>
-      <a className={s.pill} href="/masterclass.html">Free Masterclass <FiArrowUpRight /></a>
+      <Link className={s.pill} href="/masterclass">Free Masterclass <FiArrowUpRight /></Link>
     </header>
     <main>
       <section className={s.hero}>
@@ -91,7 +92,7 @@ export default function Home() {
           <p className={s.label}>AI for women in business</p>
           <h1>Learn how to build <br/>your website with AI, <br/>host it for free &amp; <br/><em>market your business.</em></h1>
           <p className={s.intro}>No coding experience or complicated tech required.</p>
-          <div className={s.actions}><a className={s.pill} href="/masterclass.html">Free Vibe Coding Masterclass <FiArrowRight/></a><a href="#about">Meet Rose</a></div>
+          <div className={s.actions}><Link className={s.pill} href="/masterclass">Free Vibe Coding Masterclass <FiArrowRight/></Link><a href="#about">Meet Rose</a></div>
         </div>
         <div className={s.photo}>
           <img src="/bloom/fleur.webp" alt="Florist website concept on laptop and mobile"/>
@@ -103,7 +104,7 @@ export default function Home() {
           <p className={s.label}>Free masterclass · Self-paced</p>
           <h2>Vibe code your first <em>website with AI.</em></h2>
           <p>Whether you teach yoga, run a practice or sell handmade goods, start with one thing you offer. I’ll show you how to describe your idea in plain English and let AI write the code. You’ll finish with a one-page preview you can keep editing.</p>
-          <a className={s.pill} href="/masterclass.html">Start the free class <FiArrowUpRight /></a>
+          <Link className={s.pill} href="/masterclass">Start the free class <FiArrowUpRight /></Link>
           <small>Five short lessons · About 30 minutes · No video</small>
         </div>
         <figure>
@@ -145,7 +146,7 @@ export default function Home() {
           <h2>Hi, I’m <em>Rose.</em></h2>
           <p>I’m the designer and strategist behind Presence Bloom. I’ve worked with everyone from independent mental health professionals and small businesses to established companies. My experience spans websites of all sizes, from smaller, growing businesses to platforms attracting over 2 million visitors a month, as well as everything from small-budget ad campaigns to projects with millions in ad spend.</p>
           <p>I started Presence Bloom to help women bring their business ideas to life sooner, with less money upfront. I’ll show you how to use AI to build your first website, create content and reach the people who need what you have to offer.</p>
-          <a href="/masterclass.html">Explore the free masterclass <FiArrowRight /></a>
+          <Link href="/masterclass">Explore the free masterclass <FiArrowRight /></Link>
         </div>
       </section>
       <section id="faq" className={s.faq}>
@@ -162,7 +163,7 @@ export default function Home() {
       </section>
       <section className={s.end}>
         <h2>Ready to build <em>your website?</em></h2>
-        <a className={s.pill} href="/masterclass.html">Start the free class <FiArrowUpRight /></a>
+        <Link className={s.pill} href="/masterclass">Start the free class <FiArrowUpRight /></Link>
       </section>
     </main>
     <footer>© Presence Bloom <a href="mailto:hello@presencebloom.com">Contact Rose</a><a href="#top">Back to top ↑</a></footer>
