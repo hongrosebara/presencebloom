@@ -256,3 +256,61 @@
     cursor: default;
   }
 }
+
+.classroom .guide {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  margin: 24px 0;
+  img {
+    width: clamp(72px, 9vw, 108px);
+    height: auto;
+    flex: none;
+    filter: drop-shadow(0 6px 6px #54245b18);
+  }
+  > div {
+    position: relative;
+    background: #f1e7fa;
+    border-radius: 20px;
+    padding: 15px 20px;
+    max-width: 54ch;
+  }
+  > div::before {
+    content: "";
+    position: absolute;
+    left: -9px;
+    top: 30px;
+    border: 10px solid transparent;
+    border-left: 0;
+    border-right-color: #f1e7fa;
+  }
+  strong {
+    color: #752489;
+    font-size: 15px;
+  }
+  p {
+    margin: 3px 0;
+    line-height: 1.45;
+  }
+  summary {
+    cursor: pointer;
+    color: #752489;
+    font-weight: 600;
+    font-size: 15px;
+    margin-top: 8px;
+  }
+  details p {
+    font-size: 16px;
+    margin-top: 8px;
+  }
+  @media (max-width: 600px) {
+    gap: 10px;
+    img {
+      width: 60px;
+    }
+    > div {
+      padding: 12px 14px;
+      font-size: 16px;
+    }
+  }
+}

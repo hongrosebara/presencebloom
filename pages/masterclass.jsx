@@ -34,6 +34,70 @@ Start with a clear headline, one sentence about the offer and a prominent action
 
 Use accessible contrast, semantic headings and a layout that works on phones. Use labelled image placeholders. Mark any missing booking or purchase link as a placeholder. Do not collect data, connect payments or publish the site. Show me what to check before launch.`;
 }
+function Guide({ step, changed, answers, checks }) {
+  const count = answers.filter((a) => a.trim()).length;
+  const left = checks.filter((c) => !c).length;
+  const tips = [
+    [
+      changed
+        ? "See how the new button tells you exactly what happens next? Try switching back to compare."
+        : "Hi, I’m Pip! Try “Preview the change” below. Watch what happens to the colour and the button.",
+      "A change to try",
+      "Ask for one specific edit at a time. For a yoga site, try “Change ‘Learn more’ to ‘Book a trial class’. Keep everything else the same.”",
+    ],
+    [
+      count === 6
+        ? "Your brief is ready. Select “Generate my prompt” below."
+        : count
+          ? "Keep going! You’ve filled in " + count + " of 6 answers."
+          : "Start with one thing you sell. You can always add more later.",
+      "Show an example",
+      "For a bakery, try “A box of six cupcakes for local birthday parties.” That gives AI more to work with than “baked goods.”",
+    ],
+    [
+      "Read the prompt once, then copy it. Keep this tab open for the next step.",
+      "What should I check?",
+      "Look for your offer, your audience and the action visitors should take. Use Back to edit your answers before you copy.",
+    ],
+    [
+      "Paste your prompt into your AI tool. Once the preview opens, check what a new visitor sees first.",
+      "Lost your prompt?",
+      "Go back one lesson to copy or download it again. Your answers are still here.",
+    ],
+    [
+      left
+        ? "Try one edit, then review your page using the checklist below."
+        : "All four checks done! Select “Finish class” to wrap up.",
+      "Try a quick test",
+      "Show the page to a friend for five seconds. Ask what you sell and where they’d click. Their answer can guide your next edit.",
+    ],
+    [
+      "You did it! Keep your draft and your prompt together so you can pick up where you left off.",
+      "One last tip",
+      "Save a copy of the version you like before asking AI to change it. That way you can always go back.",
+    ],
+  ];
+  const [message, label, hint] = tips[step];
+  return (
+    <div className={s.guide}>
+      <img
+        src="/bloom/pip.webp"
+        width="100"
+        height="100"
+        alt="Pip, a little purple monster with a sprout"
+      />
+      <div>
+        <strong>Pip</strong>
+        <p aria-live="polite">{message}</p>
+        <details>
+          <summary>{label}</summary>
+          <p>{hint}</p>
+        </details>
+      </div>
+    </div>
+  );
+}
+
 export default function Masterclass() {
   const [state, setState] = useState(initial);
   const { step, unlocked, answers, checks } = state;
@@ -114,6 +178,15 @@ export default function Masterclass() {
     setStatus("");
     window.scrollTo(0, 0);
   }
+  const guide = (
+    <Guide
+      key={step}
+      step={step}
+      answers={answers}
+      checks={checks}
+      changed={changed}
+    />
+  );
   return (
     <div className={s.classroom}>
       <Head>
@@ -165,6 +238,7 @@ export default function Masterclass() {
                 <h1 tabIndex={-1} ref={heading}>
                   Vibe code your <em>first website.</em>
                 </h1>
+                {guide}
                 <p>
                   Hi, I’m Rose. In five lessons you’ll turn one product or
                   service into a website preview. Have a laptop and an AI coding
@@ -212,6 +286,7 @@ export default function Masterclass() {
                 <h1 tabIndex={-1} ref={heading}>
                   Plan <em>one page.</em>
                 </h1>
+                {guide}
                 <p>
                   Think of a customer opening your site on their phone. What do
                   they need to understand before they buy or book?
@@ -288,6 +363,7 @@ export default function Masterclass() {
                 <h1 tabIndex={-1} ref={heading}>
                   Your website <em>prompt.</em>
                 </h1>
+                {guide}
                 <p>
                   Here’s the brief you’ll give your AI tool. Check that the
                   offer and the main action are clear. Go back to change your
@@ -329,6 +405,7 @@ export default function Masterclass() {
                 <h1 tabIndex={-1} ref={heading}>
                   Build your <em>first draft.</em>
                 </h1>
+                {guide}
                 <p>
                   Keep this tab open. In another tab, open an AI coding tool
                   with a website preview, such as{" "}
@@ -375,6 +452,7 @@ export default function Masterclass() {
                 <h1 tabIndex={-1} ref={heading}>
                   Make it <em>yours.</em>
                 </h1>
+                {guide}
                 <p>
                   Pick one improvement. Send one of these follow-up instructions
                   in the same project and compare the result before asking for
@@ -465,6 +543,7 @@ export default function Masterclass() {
                 <h1 tabIndex={-1} ref={heading}>
                   You’ve built your website. <em>Now what?</em>
                 </h1>
+                {guide}
                 <p>
                   You have a preview. Keep your prompt and project files so you
                   can return to them when your offer changes.
