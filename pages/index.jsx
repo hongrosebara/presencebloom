@@ -33,7 +33,7 @@ function Gallery() {
   const dialog = useRef(null);
   const [selected, select] = useState(null);
   function tilt(event) {
-    if (event.pointerType !== "mouse") return;
+    if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const card = event.currentTarget;
     const box = card.getBoundingClientRect();
     card.style.setProperty("--x", (0.5 - (event.clientY - box.top) / box.height) * 6 + "deg");
@@ -66,17 +66,19 @@ function Gallery() {
 
 export default function Home() {
   useEffect(() => {
-    if (!window.IntersectionObserver) return;
+    if (!window.IntersectionObserver || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const observer = new IntersectionObserver(entries => {
       let order = 0;
       for (const {target, isIntersecting} of entries) {
         if (!isIntersecting) continue;
-        target.style.setProperty("--delay", Math.min(order++, 2) * 95 + "ms");
+        target.style.setProperty("--delay", Math.min(order++, 2) * 75 + "ms");
         target.classList.add(s.reveal);
         observer.unobserve(target);
       }
-    }, {threshold: 0.12});
-    document.querySelectorAll(`.${s.design}, .${s.steps} article, .${s.feature} figure`).forEach(el => observer.observe(el));
+    }, {rootMargin: "0px 0px 32px 0px"});
+    document.querySelectorAll(`.${s.design}, .${s.steps} article, .${s.feature} figure`).forEach(el => {
+      if (el.getBoundingClientRect().top >= window.innerHeight) observer.observe(el);
+    });
     return () => observer.disconnect();
   }, []);
   return <div className={s.page} id="top">
@@ -90,11 +92,14 @@ export default function Home() {
       <section className={s.hero}>
         <div>
           <p className={s.label}>AI for women in business</p>
-          <h1>Learn how to build <br/>your website with AI, <br/>host it for free &amp; <br/><em>market your business.</em></h1>
+          <h1>Learn how to build <br/>your website with AI, <br/>host it for free &amp; <br/><em>market your <span className={s.ink}>business.<svg aria-hidden="true" viewBox="0 0 260 20" fill="none" preserveAspectRatio="none">
+              <path pathLength="1" d="M4 16 Q95 -2 245 6 Q259 7 246 9 Q190 10 150 16" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/>
+            </svg></span></em></h1>
           <p className={s.intro}>No coding experience or complicated tech required.</p>
           <div className={s.actions}><Link className={s.pill} href="/masterclass">Free Vibe Coding Masterclass <FiArrowRight/></Link><a href="#about">Meet Rose</a></div>
         </div>
         <div className={s.photo}>
+          <div className={s.prompt} aria-hidden="true">“Create a website for my flower shop.”</div>
           <img src="/bloom/fleur.webp" alt="Florist website concept on laptop and mobile"/>
         </div>
       </section>
