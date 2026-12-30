@@ -81,7 +81,12 @@ function Guide({ step, changed, answers, checks }) {
   return (
     <div className={s.guide}>
       <img
-        src="/bloom/pip.webp"
+        src={step === 0 && !changed ? "/bloom/pip.webp" : "/bloom/pip-poses.webp"}
+        style={{
+          aspectRatio: "1",
+          objectFit: "cover",
+          objectPosition: step === 5 || (step === 4 && !left) ? "right" : step === 0 ? "left" : "center",
+        }}
         width="100"
         height="100"
         alt="Pip, a little purple monster with a sprout"

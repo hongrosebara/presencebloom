@@ -151,10 +151,10 @@ export default function Home() {
         </div>
       </section>
       <section id="about" className={s.about}>
-        <div className={s.portrait}><img loading="lazy" src="/bloom/rose.webp" alt="Rose, founder of Presence Bloom"/></div>
+        <div className={s.portrait}><div className={s.crop}><img loading="lazy" src="/bloom/rose.webp" alt="Rose, founder of Presence Bloom"/></div><span className={s.wink} aria-hidden="true" /></div>
         <div>
           <h2>Hi, I’m <em>Rose.</em></h2>
-          <p>I’m the designer and strategist behind Presence Bloom. I’ve worked with everyone from independent mental health professionals and small businesses to established companies. My experience spans websites of all sizes, from smaller, growing businesses to platforms attracting over 2 million visitors a month, as well as everything from small-budget ad campaigns to projects with millions in ad spend.</p>
+          <p>I’m the designer and strategist behind Presence Bloom. I work on various projects for independent mental health professionals, small businesses and established companies. I’ve worked on everything from small business websites to platforms that attract over 2 million visitors a month. My advertising work ranges from small-budget campaigns to projects with millions in ad spend.</p>
           <p>I started Presence Bloom to help women bring their business ideas to life sooner, with less money upfront. I’ll show you how to use AI to build your first website, create content and reach the people who need what you have to offer.</p>
           <Link href="/masterclass">Explore the free masterclass <FiArrowRight /></Link>
         </div>

@@ -245,6 +245,18 @@
 .about .portrait {
   width: 36%;
   flex-shrink: 0;
+  position: relative;
+}
+.about .wink {
+  position: absolute;
+  width: 40%;
+  aspect-ratio: 1;
+  right: -14%;
+  bottom: -3%;
+  background: url('/bloom/pip-poses.webp') left center / 300% 100% no-repeat;
+  filter: drop-shadow(0 6px 6px #54245b26);
+}
+.about .crop {
   aspect-ratio: 2/3;
   overflow: hidden;
   border-radius: 6px;
