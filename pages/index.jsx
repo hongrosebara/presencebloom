@@ -101,6 +101,7 @@ export default function Home() {
         <div className={s.photo}>
           <div className={s.prompt} aria-hidden="true">“Create a website for my flower shop.”</div>
           <img src="/bloom/fleur.webp" alt="Florist website concept on laptop and mobile"/>
+          <span className={s.heroPip} aria-hidden="true" />
         </div>
       </section>
       <Gallery />
