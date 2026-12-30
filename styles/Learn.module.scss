@@ -509,3 +509,22 @@
 @media(prefers-reduced-motion:reduce){.design:hover img{transform:none}.design img{transition:none}}
 .hero::after{background:linear-gradient(transparent,#f6f0fa)}.ideas{background:linear-gradient(#f6f0fa 88%,#efe5f8)}
 .page footer{color:white}
+
+.feature .pip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  font-size: 16px;
+  line-height: 1.45;
+  img { width: clamp(64px, 8vw, 90px); height: auto; flex: none; }
+  strong { color: #752489; }
+  small { display: block; margin: 4px 0 0; font-size: 14px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pip:hover img { animation: pipHello .65s ease-in-out; }
+  @keyframes pipHello {
+    35% { transform: translateY(-5px) rotate(-8deg); }
+    70% { transform: rotate(4deg); }
+  }
+}

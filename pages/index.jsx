@@ -110,7 +110,12 @@ export default function Home() {
           <h2>Vibe code your first <em>website with AI.</em></h2>
           <p>Whether you teach yoga, run a practice or sell handmade goods, start with one thing you offer. I’ll show you how to describe your idea in plain English and let AI write the code. You’ll finish with a one-page preview you can keep editing.</p>
           <Link className={s.pill} href="/masterclass">Start the free class <FiArrowUpRight /></Link>
-          <small>Five short lessons · About 30 minutes · No video</small>
+          <div className={s.pip}>
+            <img src="/bloom/pip.webp" alt="" width="90" height="90" loading="lazy" />
+            <span><strong>Hi, I’m Pip!</strong> I’ll share hints as you build your site.
+              <small>Five short lessons · About 30 minutes · No video</small>
+            </span>
+          </div>
         </div>
         <figure>
           <div className={s.devices}>
