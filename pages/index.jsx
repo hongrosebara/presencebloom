@@ -97,11 +97,13 @@ export default function Home() {
             </svg></span></em></h1>
           <p className={s.intro}>No coding experience or complicated tech required.</p>
           <div className={s.actions}><Link className={s.pill} href="/masterclass">Free Vibe Coding Masterclass <FiArrowRight/></Link><a href="#about">Meet Rose</a></div>
+          <Link className={s.heroPip} href="/masterclass">
+            <span>Hi, I’m Pip!<br/>I’ll guide you through<br/>the free class →</span>
+          </Link>
         </div>
         <div className={s.photo}>
           <div className={s.prompt} aria-hidden="true">“Create a website for my flower shop.”</div>
           <img src="/bloom/fleur.webp" alt="Florist website concept on laptop and mobile"/>
-          <span className={s.heroPip} aria-hidden="true" />
         </div>
       </section>
       <Gallery />
@@ -152,12 +154,18 @@ export default function Home() {
         </div>
       </section>
       <section id="about" className={s.about}>
-        <div className={s.portrait}><div className={s.crop}><img loading="lazy" src="/bloom/rose.webp" alt="Rose, founder of Presence Bloom"/></div><span className={s.wink} aria-hidden="true" /></div>
+        <div className={s.portrait}><div className={s.crop}><img loading="lazy" src="/bloom/rose.webp" alt="Rose, founder of Presence Bloom"/></div></div>
         <div>
           <h2>Hi, I’m <em>Rose.</em></h2>
           <p>I’m the designer and strategist behind Presence Bloom. I work on various projects for independent mental health professionals, small businesses and established companies. I’ve worked on everything from small business websites to platforms that attract over 2 million visitors a month. My advertising work ranges from small-budget campaigns to projects with millions in ad spend.</p>
           <p>I started Presence Bloom to help women bring their business ideas to life sooner, with less money upfront. I’ll show you how to use AI to build your first website, create content and reach the people who need what you have to offer.</p>
-          <Link href="/masterclass">Explore the free masterclass <FiArrowRight /></Link>
+          <div className={s.meetPip}>
+            <span className={s.wink} aria-hidden="true" />
+            <div>
+              <small>Meet Pip! She’ll share tips as you build your first website.</small>
+              <Link href="/masterclass">Explore the free masterclass <FiArrowRight /></Link>
+            </div>
+          </div>
         </div>
       </section>
       <section id="faq" className={s.faq}>
